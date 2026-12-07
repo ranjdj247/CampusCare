@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="CampusCare - View and manage your submitted complaints and their progress.">
+  <title>CampusCare | My Complaints</title>
+  <style>
+    :root {
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --bg-color: #f7f9fc;
+      --card-bg: #ffffff;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --border-color: #cbd5e0;
+      --primary-color: #1d4ed8;
+      --primary-hover: #1e40af;
+      --danger-color: #e53e3e;
+      --success-color: #38a169;
+      --warning-color: #d69e2e;
+      --radius: 6px;
+    }
+
+    body.my-complaints-page {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary-color);
+    }
+
+    .brand-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+      box-sizing: border-box;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      margin-bottom: 1.5rem;
+    }
+
+    .complaint-card {
+      border-left: 4px solid var(--primary-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 1.25rem;
+    }
+
+    .complaint-card.resolved-top {
+      border-left-color: var(--success-color);
+      background-color: #f0fdf4;
+    }
+
+    .complaint-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-pending { background-color: #feebc8; color: #c05621; }
+    .badge-progress { background-color: #ebf8ff; color: #2b6cb0; }
+    .badge-resolved { background-color: #c6f6d5; color: #22543d; }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .feedback-box p {
+      margin: 0;
+      font-weight: 500;
+      color: #166534;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background-color: var(--primary-color); color: white; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
+    .btn-outline { background-color: transparent; border-color: var(--border-color); color: var(--text-main); }
+    .btn-outline:hover:not(:disabled) { background-color: #edf2f7; }
+    .btn-success { background-color: var(--success-color); color: white; }
+    .btn-success:hover:not(:disabled) { background-color: #2f855a; }
+    .btn-danger { background-color: var(--danger-color); color: white; }
+    .btn-danger:hover:not(:disabled) { background-color: #c53030; }
+
+    .bottom-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+      margin: 0.75rem 0;
+      color: #4a5568;
+    }
+
+    .comment-section {
+      margin-top: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .dashboard-footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      background: #ffffff;
+      margin-top: auto;
+    }
+    /* CampusCare student portal */
+    :root {
+      --primary-color: #0759ee; --primary-hover: #0345c4;
+      --bg-color: #f5f8fc; --text-main: #101828;
+      --text-muted: #536581; --border-color: #dce6f4; --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body.my-complaints-page { font-family: Inter, system-ui, "Segoe UI", sans-serif; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #82b3ff; outline-offset: 3px; }
+    .site-header { position: sticky; top: 0; z-index: 5; padding: 15px 28px; min-height: 72px; }
+    .brand { gap: 10px; }
+    .brand-name { font-size: 25px; color: #101828; letter-spacing: -.8px; font-weight: 500; }
+    .brand-name b { color: var(--primary-color); font-weight: 600; }
+    .brand-logo { border-radius: 9px; }
+    .portal { color: #536581; font-size: 13px; font-weight: 650; }
+    .portal-layout { display: grid; grid-template-columns: 225px minmax(0,1fr); flex: 1; }
+    .sidebar { background: white; border-right: 1px solid var(--border-color); padding: 26px 14px; }
+    .sidebar nav { position: sticky; top: 98px; display: grid; gap: 8px; }
+    .nav-link { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; color: #101828; text-decoration: none; font-weight: 650; font-size: 14px; }
+    .nav-link.active { color: white; background: #0759ee; box-shadow: 0 4px 12px #0759ee29; }
+    .nav-link:hover:not(.active) { background: #eaf2ff; }
+    .icon { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 28px; min-width: 0; }
+    .dashboard-header { padding: 28px; background: radial-gradient(circle at 94% 10%, #b9d9ff, transparent 45%), linear-gradient(110deg, #eaf3ff, #f8fbff); border: 1px solid #d5e5fc; border-radius: 18px; }
+    h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -1.1px; }
+    .dashboard-header p { line-height: 1.6; }
+    .btn { border-radius: 9px; font-weight: 650; padding: 11px 16px; }
+    .btn-primary { background: linear-gradient(135deg,#0876ff,#0759ee); }
+    .card.complaint-card { border: 1px solid #dce6f4; border-radius: 18px; padding: 22px; background: #fff; box-shadow: 0 5px 18px #2448790b; margin-bottom: 20px; }
+    .complaint-header-row { align-items: center; background: #edf5ff; border: 1px solid #e1edff; border-radius: 13px; padding: 14px; gap: 14px; }
+    .complaint-identity { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+    .complaint-icon { background: #dbeaff; color: #0759ee; width: 49px; height: 49px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+    .complaint-title { font-size: 16px; font-weight: 750; margin: 0 0 4px; overflow-wrap: anywhere; }
+    .complaint-meta { font-size: 12px; color: #536581; line-height: 1.6; }
+    .badge { border-radius: 999px; font-size: 12px; padding: 7px 12px; text-transform: none; }
+    .badge-progress { color: #0759ee; background: #d6e8ff; }
+    .tracker { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; margin: 26px 0 22px; }
+    .tracker li { position: relative; text-align: center; padding: 0 3px; min-width: 0; }
+    .tracker li:not(:last-child)::after { content: ""; position: absolute; height: 3px; top: 15px; left: 50%; width: 100%; background: #d8e3f2; }
+    .tracker li.done:not(:last-child)::after { background: #0759ee; }
+    .tracker-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; margin: 0 auto 9px; border: 2px solid #cbd9ed; border-radius: 50%; background: #fff; color: #fff; font-weight: 750; }
+    .tracker .done .tracker-dot { background: #0759ee; border-color: #0759ee; }
+    .tracker .current .tracker-dot { background: #0759ee; border: 4px solid #c4dcff; box-shadow: 0 0 0 2px #0759ee; }
+    .tracker strong { display: block; margin-bottom: 4px; font-size: 12px; color: #101828; }
+    .tracker small { display: block; color: #536581; font-size: 11px; line-height: 1.45; }
+    .tracker li:not(.done):not(.current) strong { color: #536581; }
+    .details-heading { font-size: 15px; margin: 0 0 10px; }
+    .details-grid { grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 10px; margin: 0; }
+    .details-grid > div { background: #f8faff; border: 1px solid #e5ecf6; padding: 11px 13px; border-radius: 9px; overflow-wrap: anywhere; color: #101828; }
+    .details-grid strong { display: block; font-size: 11px; color: #536581; margin-bottom: 4px; }
+    .comment-section { background: #f8faff; border-color: #e5ecf6; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .comment-section strong { display: block; color: #536581; font-size: 12px; }
+    .feedback-box { background: #effaf3; border-radius: 12px; }
+    .bottom-actions { justify-content: space-between; }
+    .dashboard-footer { margin: 0; background: #fff; }
+    @media(max-width: 760px) {
+      .site-header { padding: 12px 16px; }
+      .portal { display: none; }
+      .portal-layout { grid-template-columns: minmax(0,1fr); }
+      .sidebar { padding: 8px; border-bottom: 1px solid var(--border-color); }
+      .sidebar nav { display: flex; flex-wrap: wrap; }
+      .nav-link { padding: 9px; font-size: 12px; }
+      .wrap { padding: 16px; }
+      .dashboard-header, .card.complaint-card { padding: 16px; }
+      .tracker strong { font-size: 11px; }
+      .tracker small { font-size: 10px; }
+      .complaint-icon { width: 40px; height: 40px; }
+    }
+    .card.complaint-card { padding: 14px; margin-bottom: 12px; }
+    .complaint-toggle { display: block; list-style: none; cursor: pointer; border-radius: 12px; }
+    .complaint-toggle::-webkit-details-marker { display: none; }
+    .complaint-toggle::marker { content: ""; }
+    .complaint-header-row { margin: 0; padding: 9px 12px; gap: 9px; }
+    .complaint-icon { width: 35px; height: 35px; border-radius: 9px; }
+    .complaint-title { margin: 0; font-size: 15px; }
+    .tracker { margin: 16px 0 4px; }
+    .tracker-dot { width: 26px; height: 26px; margin-bottom: 6px; }
+    .tracker li:not(:last-child)::after { top: 12px; }
+    .expand-indicator { color: #0759ee; display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 650; }
+    .expand-indicator .icon { width: 17px; height: 17px; }
+    details[open] > summary .expand-indicator .icon { transform: rotate(180deg); }
+    .collapse-label { display: none; }
+    details[open] > summary .expand-label { display: none; }
+    details[open] > summary .collapse-label { display: inline; }
+    .expanded-details { border-top: 1px solid #e2eaf5; padding-top: 12px; margin-top: 12px; }
+    .expanded-details .details-grid { gap: 7px; }
+    .expanded-details .details-grid > div { padding: 7px 9px; font-size: 13px; }
+    .expanded-details .comment-section { padding: 8px 10px; margin-top: 7px; }
+    .feedback-box { padding: 8px 10px; margin-top: 10px; gap: 8px; }
+    .feedback-box .btn { padding: 7px 10px; font-size: 12px; }
+    @media(max-width: 480px) {
+      .expand-indicator span { display: none; }
+      .complaint-identity { gap: 7px; }
+      .tracker { margin-top: 14px; }
+    }
+  </style>
+</head>
+<body class="my-complaints-page">
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <a href="student-dashboard.html" class="brand" aria-label="CampusCare Home">
+      <img src="kvglogo.jpg" alt="KVG College Logo" class="brand-logo" width="42" height="42">
+      <div class="brand-text">
+        <span class="brand-name">Campus<b>Care</b></span>
+      </div>
+    </a>
+    <span class="portal">Student Portal</span>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="portal-layout">
+  <aside class="sidebar">
+    <nav aria-label="Student navigation">
+      <a class="nav-link" href="student-dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM9 21v-8h6v8"/></svg>Dashboard</a>
+      <a class="nav-link active" aria-current="page" href="my-complaints.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>My Complaints</a>
+      <a class="nav-link" href="my-profile.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>My Profile</a>
+    </nav>
+  </aside>
+  <main class="wrap">
+    <div class="dashboard-header">
+      <div>
+        <h1>My Complaints & Progress</h1>
+        <p style="margin: 0.25rem 0 0 0; color: var(--text-muted);">Track your submitted issues and confirm resolutions.</p>
+      </div>
+      <a href="add-complaint.html" class="btn btn-primary">+ New Complaint</a>
+    </div>
+
+    <!-- Complaints Container -->
+    <div id="my-complaints-container">
+      <!-- Injected dynamically via JS -->
+    </div>
+
+    <!-- Bottom Navigation & Clear Actions -->
+    <div class="bottom-actions">
+      <a href="student-dashboard.html" class="btn btn-outline">← Back to Dashboard</a>
+      <button id="clear-closed-btn" type="button" class="btn btn-danger" disabled>Clear Resolved &amp; Closed</button>
+    </div>
+  </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <p>&copy; 2026 CampusCare. Student Complaint Management System.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('my-complaints-container');
+      const clearClosedBtn = document.getElementById('clear-closed-btn');
+      let currentClosedIds = [];
+
+      function getClearedStorageKey(email, usn) {
+        const userKey = (email || usn || 'guest').trim().toLowerCase();
+        return `campuscare_cleared_closed_${userKey}`;
+      }
+
+      function getClearedIds(email, usn) {
+        try {
+          const raw = localStorage.getItem(getClearedStorageKey(email, usn));
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveClearedIds(email, usn, ids) {
+        localStorage.setItem(getClearedStorageKey(email, usn), JSON.stringify(Array.from(new Set(ids.map(String)))));
+      }
+
+      function isResolvedClosed(status) {
+        return status === 'Resolved-Closed' || status === 'Closed (Confidential)';
+      }
+
+      function isResolved(status) {
+        return status === 'Resolved' || status === 'Solved' || status === 'Resolved-Closed' || status === 'Closed (Confidential)';
+      }
+
+      function needsConfirmation(complaint) {
+        return !complaint.adminArchived && (complaint.status === 'Resolved' || complaint.status === 'Solved');
+      }
+
+      function complaintPriority(complaint) {
+        if (needsConfirmation(complaint)) return 0;
+        if (isResolved(complaint.status) || complaint.adminArchived) return 2;
+        return 1;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+      function studentHeaders(json=false) {
+        const headers={Authorization:'Bearer '+(sessionStorage.getItem('campuscareStudentToken')||'')};
+        if(json) headers['Content-Type']='application/json';
+        return headers;
+      }
+      function handleExpiredSession(response) {
+        if(response.status!==401)return false;
+        sessionStorage.removeItem('campuscareStudentToken');
+        window.location.replace('student-signin.html');
+        return true;
+      }
+      async function loadStudentComplaints() {
+        const studentToken=sessionStorage.getItem('campuscareStudentToken');
+        currentClosedIds = [];
+        if (clearClosedBtn) clearClosedBtn.disabled = true;
+
+        if (!studentToken) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>Not Signed In</h3>
+              <p>Please sign in to view your complaints.</p>
+              <a href="student-signin.html" class="btn btn-primary" style="margin-top: 1rem;">Sign In</a>
+            </div>
+          `;
+          return;
+        }
+
+        try {
+          const response = await fetch('http://localhost:5000/api/student-complaints',{headers:studentHeaders()});
+          if(handleExpiredSession(response))return;
+          const data = await response.json();
+          if(!response.ok||!data.success){container.innerHTML='<div class="empty-state"><h3>Unable to load complaints</h3><p>'+escapeHtml(data.message||'Please sign in again.')+'</p></div>';return;}
+          let userComplaints = data.complaints || [];
+
+          const visibleClosed = userComplaints.filter(c => isResolvedClosed(c.status));
+          currentClosedIds = visibleClosed.map(c => String(c.id));
+          if (clearClosedBtn) {
+            clearClosedBtn.disabled = currentClosedIds.length === 0;
+          }
+
+          userComplaints.sort((a, b) => {
+            return complaintPriority(a) - complaintPriority(b) ||
+              new Date(b.date) - new Date(a.date);
+          });
+
+          if (userComplaints.length === 0) {
+            container.innerHTML = `
+              <div class="empty-state">
+                <h3>No Complaints Found</h3>
+                <p>You don't have any active or visible complaints right now.</p>
+                <a href="add-complaint.html" class="btn btn-primary" style="margin-top: 1rem;">Add Complaint</a>
+              </div>
+            `;
+            return;
+          }
+
+          let html = '';
+
+          userComplaints.forEach(c => {
+            let badgeClass = 'badge-pending';
+            if (c.status === 'In Progress') badgeClass = 'badge-progress';
+            if (isResolved(c.status)) badgeClass = 'badge-resolved';
+
+            const resolved = isResolved(c.status);
+            // The API has submission and resolution dates, but no assignment
+            // or progress timestamps. Show those milestones from current status.
+            const stage = resolved ? 3 : c.status === 'In Progress' ? 2 : 0;
+            const closedConfidentially = c.status === 'Closed (Confidential)';
+            const formatDate = value => value && !Number.isNaN(new Date(value).getTime())
+              ? escapeHtml(new Date(value).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })) : '';
+            const milestones = [
+              ['Submitted', formatDate(c.date)],
+              ['Assigned', stage >= 2 ? '' : 'Awaiting update'],
+              ['In Progress', stage === 2 ? 'Current stage' : ''],
+              [closedConfidentially ? 'Closed' : 'Resolved', resolved ? formatDate(c.resolvedDate) : '']
+            ];
+            const tracker = milestones.map(([label, caption], index) => {
+              const complete = index === 0 || index < stage || (resolved && index === stage);
+              const current = index === stage && !resolved;
+              return `<li class="${complete ? 'done' : current ? 'current' : ''}" ${current ? 'aria-current="step"' : ''}>
+                <span class="tracker-dot" aria-hidden="true">${complete ? '✓' : current ? '•' : ''}</span>
+                <strong>${label}</strong><small>${caption}</small>
+              </li>`;
+            }).join('');
+            const cardClass = resolved ? 'card complaint-card resolved-top' : 'card complaint-card';
+            const confidentialClosureNotice = c.status === 'Closed (Confidential)'
+              ? '<div class="feedback-box"><p>Your complaint has been reviewed and closed by the college. For confidentiality, further details are handled directly by the concerned committee.</p></div>'
+              : '';
+
+            let detailsHtml = '';
+            if (c.issue) detailsHtml += `<div><strong>Issue:</strong> ${escapeHtml(c.issue)}</div>`;
+            if (c.location) detailsHtml += `<div><strong>Location:</strong> ${escapeHtml(c.location)}</div>`;
+            if (c.building) detailsHtml += `<div><strong>Building:</strong> ${escapeHtml(c.building)}</div>`;
+            if (c.roomNo) detailsHtml += `<div><strong>Room:</strong> ${escapeHtml(c.roomNo)}</div>`;
+            if (c.wardenName) detailsHtml += `<div><strong>Warden:</strong> ${escapeHtml(c.wardenName)}</div>`;
+            if (c.foodIssue) detailsHtml += `<div><strong>Food Issue:</strong> ${escapeHtml(c.foodIssue)}</div>`;
+            if (c.subCategory) detailsHtml += `<div><strong>Sub-category:</strong> ${escapeHtml(c.subCategory)}</div>`;
+            if (c.driverName) detailsHtml += `<div><strong>Driver:</strong> ${escapeHtml(c.driverName)}</div>`;
+            if (c.busNo) detailsHtml += `<div><strong>Bus No:</strong> ${escapeHtml(c.busNo)}</div>`;
+            if (c.phone) detailsHtml += `<div><strong>Phone:</strong> ${escapeHtml(c.phone)}</div>`;
+
+            for(const [label,value] of Object.entries(c.customDetails||{})){if(value)detailsHtml+=`<div><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</div>`;}
+
+            let feedbackSection = '';
+            if (needsConfirmation(c)) {
+              feedbackSection = `
+                <div class="feedback-box">
+                  <p>✨ Admin marked this resolved. Did this solve your problem?</p>
+                  <div>
+                    <button class="btn btn-success resolve-response-btn" data-id="${escapeHtml(c.id)}" data-answer="yes" style="margin-right: 0.5rem;">Yes, Solved</button>
+                    <button class="btn btn-danger resolve-response-btn" data-id="${escapeHtml(c.id)}" data-answer="no">No, Reopen</button>
+                  </div>
+                </div>
+              `;
+            }
+
+            html += `
+              <article class="${cardClass}">
+                <details>
+                <summary class="complaint-toggle">
+                <div class="complaint-header-row">
+                  <div class="complaint-identity">
+                    <span class="complaint-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+                    <div>
+                      <h2 class="complaint-title">${escapeHtml(c.id)}</h2>
+                    </div>
+                  </div>
+                  <span class="badge ${badgeClass}">${escapeHtml(c.status || 'Pending')}</span>
+                  <span class="expand-indicator"><span class="expand-label">Details</span><span class="collapse-label">Hide</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </div>
+                <ol class="tracker" aria-label="Complaint progress">${tracker}</ol>
+                </summary>
+                <div class="expanded-details">
+                <h3 class="details-heading">Complaint details</h3>
+                <div class="details-grid">
+                  <div><strong>Category:</strong> ${escapeHtml(c.category)}</div>
+                  <div><strong>Submitted:</strong> ${formatDate(c.date)}</div>
+                  ${detailsHtml || '<div>No extra sub-details provided.</div>'}
+                </div>
+                <div class="comment-section">
+                  <strong>Initial Comment:</strong> ${escapeHtml(c.comment || 'No comment added')}
+                </div>
+                ${confidentialClosureNotice}
+                </div>
+                </details>
+                ${feedbackSection}
+              </article>
+            `;
+          });
+
+          container.innerHTML = html;
+
+          document.querySelectorAll('.resolve-response-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              const id = e.target.getAttribute('data-id');
+              const answer = e.target.getAttribute('data-answer');
+              const buttons=e.currentTarget.closest('.feedback-box').querySelectorAll('button');
+              buttons.forEach(button=>button.disabled=true);
+
+              try {
+                const res = await fetch(`http://localhost:5000/api/student-complaints/${encodeURIComponent(id)}/resolution-response`, {
+                  method: 'PATCH',
+                  headers: studentHeaders(true),
+                  body: JSON.stringify({ answer })
+                });
+                if(handleExpiredSession(res))return;
+                const resData = await res.json();
+                if (res.ok && resData.success) {
+                  alert(answer === 'yes' ? 'Thank you! Complaint record closed.' : 'Complaint reopened and set back to Pending.');
+                  await loadStudentComplaints();
+                } else {
+                  alert(resData.message || 'Failed to update status.');
+                  if(res.status===409)await loadStudentComplaints();
+                }
+              } catch (err) {
+                console.error('Error updating status:', err);
+                alert('Network error while updating status.');
+              } finally {
+                buttons.forEach(button=>button.disabled=false);
+              }
+            });
+          });
+        } catch (err) {
+          console.error('Error loading student complaints:', err);
+          container.innerHTML = `<div class="empty-state"><h3>Error</h3><p>Could not load complaints from database.</p></div>`;
+        }
+      }
+
+      if (clearClosedBtn) {
+        clearClosedBtn.addEventListener('click', async () => {
+          if (currentClosedIds.length === 0) return;
+          if (!confirm('Hide all closed complaints from your personal list? The college will retain the official complaint records.')) return;
+
+          clearClosedBtn.disabled = true;
+
+          try {
+            const results = await Promise.all(currentClosedIds.map(async (id) => {
+              const response = await fetch(`http://localhost:5000/api/student-complaints/${encodeURIComponent(id)}/dismiss`, {
+                method: 'POST',
+                headers: studentHeaders()
+              });
+              if(handleExpiredSession(response))throw new Error('Please sign in again.');
+              const result = await response.json();
+              if (!response.ok || !result.success) {
+                throw new Error(result.message || `Could not dismiss complaint ${id}`);
+              }
+              return result;
+            }));
+            await loadStudentComplaints();
+          } catch (err) {
+            console.error('Error dismissing closed complaints:', err);
+            alert(err.message || 'Could not clear closed complaints. Please try again.');
+            await loadStudentComplaints();
+          }
+        });
+      }
+
+      loadStudentComplaints();
+    });
+  </script>
+</body>
+</html>

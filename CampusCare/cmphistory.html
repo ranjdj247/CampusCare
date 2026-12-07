@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CampusCare | Admin Dashboard - Complaint History</title>
+  <style>
+    :root {
+      --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --danger-color: #dc2626;
+      --danger-light: #fef2f2;
+      --success-color: #16a34a;
+      --success-light: #f0fdf4;
+      --warning-bg: #fffbeb;
+      --warning-border: #fef3c7;
+      --warning-text: #b45309;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar Layout */
+    .side-nav {
+      width: 280px;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border-color);
+      padding: 2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-sizing: border-box;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary-color);
+      letter-spacing: -0.025em;
+      padding-left: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--bg-color);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn-danger {
+      color: var(--danger-color);
+      border-color: #fecaca;
+      background-color: var(--danger-light);
+    }
+
+    .nav-btn-danger:hover {
+      background-color: #fee2e2;
+      border-color: #f87171;
+    }
+
+    .profile-panel {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-title {
+      margin: 0 0 0.875rem 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.625rem;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-details {
+      margin: 0;
+      font-size: 0.875rem;
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .profile-details dt {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-details dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    /* Main Content Wrapper */
+    .main-wrap {
+      flex: 1;
+      padding: 2.5rem;
+      box-sizing: border-box;
+      max-width: calc(100% - 280px);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      margin-bottom: 2.5rem;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .table-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-input,
+    .filter-select {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .filter-input:focus,
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th, td {
+      padding: 1rem 12px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-color);
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .badge-pending { background-color: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .badge-progress { background-color: var(--primary-light); color: var(--primary-color); }
+    .badge-resolved { background-color: var(--success-light); color: var(--success-color); }
+    .badge-support { background-color: var(--bg-color); color: var(--text-muted); border: 1px solid var(--border-color); margin-top: 0.5rem; }
+    .badge-priority { background-color: var(--danger-light); color: var(--danger-color); border: 1px solid #fecaca; margin-bottom: 0.5rem; }
+
+    .admin-tag {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .resolved-date-text {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--success-color);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .unresolved-date-text {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      padding: 0.625rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary { background-color: var(--primary-color); color: white; }
+    .btn-primary:hover { background-color: var(--primary-hover); box-shadow: var(--shadow); transform: translateY(-1px); }
+    .btn-outline { background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-main); }
+    .btn-outline:hover { background-color: var(--bg-color); border-color: #cbd5e1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    .notes-drawer {
+      margin-top: 0.875rem;
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      font-size: 0.875rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .comment-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 0.875rem;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .comment-box:last-child { margin-bottom: 0; }
+    .comment-header { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.35rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .dashboard-footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border-color);
+      background: var(--card-bg);
+      margin-top: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dashboard-footer p {
+      margin: 0.35rem 0;
+    }
+
+    .developer-names {
+      font-size: 0.8125rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .layout-wrapper {
+        flex-direction: column;
+      }
+      .side-nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.25rem;
+      }
+      .main-wrap {
+        max-width: 100%;
+        padding: 1.25rem;
+      }
+    }
+  .symbols { position:absolute; width:0; height:0; overflow:hidden; }
+.icon { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.portal-header { height:70px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--border); }
+.wordmark { display:flex; align-items:center; gap:9px; font-size:25px; font-weight:500; letter-spacing:-.8px; }
+.wordmark b { color:var(--blue); font-weight:600; }
+.wordmark .icon { width:35px; height:35px; }
+.portal-header .brand, .portal-header .subtitle { margin:0; padding:0; font-size:13px; color:var(--muted); font-weight:600; }
+.layout { display:grid; grid-template-columns:225px minmax(0,1fr); min-height:calc(100vh - 70px); }
+aside, .sidebar { width:auto; padding:28px 14px; background:white; border-right:1px solid var(--border); }
+aside nav, .sidebar .nav { position:sticky; top:98px; display:grid; gap:9px; }
+.nav-btn { display:flex; align-items:center; gap:12px; padding:14px 12px; border:0; border-radius:10px; font-size:14px; font-weight:600; background:transparent; color:var(--text); text-align:left; }
+.nav-btn.active { background:linear-gradient(135deg,#0871ff,#0754e8); color:white; box-shadow:0 4px 10px #0759ee22; }
+.nav-btn:not(.active):hover { background:#edf4ff; }
+.nav-btn.logout, .nav-btn.danger { margin-top:12px; border-top:1px solid var(--border); }
+nav:not(:has(#staff-dashboard:not([hidden]))) .staff-only { display:none; }
+
+*{box-sizing:border-box}
+:root{--blue:#0759ee;--primary:#0759ee;--primary-color:#0759ee;--text:#101828;--muted:#536581;--border:#dbe5f2;--bg:#f5f8fc}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;background:#f5f8fc;color:#101828;margin:0}
+.portal-header .wordmark{color:#101828}.portal-header .brand{color:#536581}
+.layout,.layout-wrapper{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.sidebar,.side-nav{width:auto;background:white;border-right:1px solid #dfe7f2;padding:28px 14px}
+.side-nav .nav-btn,.sidebar .nav-btn{display:flex;align-items:center;gap:12px;border:0;width:100%;text-decoration:none;padding:13px 14px;border-radius:10px;font:600 14px/1.4 Inter,system-ui,sans-serif;color:#17253a;background:transparent}
+.side-nav .nav-btn.active,.sidebar .nav-btn.active{color:white;background:linear-gradient(120deg,#0874ff,#0754e8);box-shadow:0 4px 12px #0759ee24}
+.side-nav .nav-btn:not(.active):hover,.sidebar .nav-btn:not(.active):hover{background:#edf4ff}
+[hidden]{display:none!important}
+main,.main-wrap{min-width:0;max-width:none;padding:clamp(16px,2.5vw,36px)}
+.main-wrap main{padding:0}.wrap{max-width:1240px;margin:auto}
+.heading,.wrap>.header,.dashboard-header{position:relative;overflow:hidden;padding:clamp(20px,3vw,34px);border:1px solid #cbdff7;border-radius:18px;margin:0 0 22px;background:radial-gradient(ellipse at 92% 0%,#bedcff 0,transparent 55%),linear-gradient(100deg,#fff,#e9f4ff)}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.16;color:#102441}h2{letter-spacing:-.025em}
+.card,.stat,#directory-panel,.batch{background:white;border:1px solid #dbe5f2;border-radius:16px;box-shadow:0 5px 16px #284e790c}
+#directory-panel{padding:clamp(16px,2vw,28px)}
+.creation>summary{cursor:pointer;list-style:none;color:#0759ee;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}
+.creation>summary::after{content:"+";margin-left:auto;font-size:24px}.creation[open]>summary::after{content:"−"}
+.creation[open]>summary{border-bottom:1px solid #dbe5f2;padding-bottom:12px;margin-bottom:16px}
+.manage-card,.table-header{padding:22px}.manage-card input:not([type=checkbox]),.manage-card select,input[type=search],.filter-input,.filter-select{border-radius:9px;border-color:#bfcee0}
+.btn{border-radius:9px}.stat{border-top:3px solid #0759ee;padding:18px}.stat strong{color:#0759ee;font-variant-numeric:tabular-nums}
+.checks label{background:#f2f7ff;border-radius:8px;padding:6px 10px}
+#history-table-container{overflow-x:auto}thead th{background:#eaf2ff;color:#19395f}
+.nav-list{position:sticky;top:96px}.table-header,.filter-controls,.header,.directory-head{flex-wrap:wrap}
+:focus-visible{outline:3px solid #78acff;outline-offset:3px}
+@media(min-width:1150px){.category-page .management-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.category-page .management-grid>:last-child{grid-column:1/-1}}
+@media(max-width:900px){.layout,.layout-wrapper{display:block}.sidebar,.side-nav{width:100%;padding:9px 12px;border-bottom:1px solid #dbe5f2}.sidebar .nav,.side-nav .nav-list{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}.sidebar .nav-btn,.side-nav .nav-btn{width:auto;padding:8px;font-size:13px}.main-wrap{max-width:none}.portal-header{padding:0 16px}.nav-btn.danger{margin-top:0}.filter-input,.filter-select,.search{max-width:100%}}
+</style>
+</head>
+<body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="rail-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z" fill="#0759ee" stroke="none"/><path d="m7 12 3 3 6-6" stroke="white" stroke-width="2.2"/></symbol>
+<symbol id="rail-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol><symbol id="rail-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/></symbol><symbol id="rail-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="rail-help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol><symbol id="rail-profile-icon-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-4-4 4 4-4 4"/></symbol><symbol id="rail-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M4 12l1 6a8 8 0 0 0 14-2"/></symbol><symbol id="rail-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="rail-add" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M13 3v5h5M13 3l5 5v4M15 17h6m-3-3v6"/></symbol><symbol id="rail-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol></defs></svg><header class="portal-header"><div class="wordmark"><svg class="icon" aria-hidden="true"><use href="#rail-shield"/></svg><span>Campus<b>Care</b></span></div><div class="brand">Staff Portal</div></header>
+
+  <div class="layout-wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="side-nav" aria-label="Admin Primary Navigation">
+      
+
+      <ul class="nav-list"><li><a class="nav-btn" href="admin-dashboard.html"><svg class="icon" aria-hidden="true"><use href="#rail-home"/></svg>Dashboard</a></li><li><a class="nav-btn active" aria-current="page" href="cmphistory.html"><svg class="icon" aria-hidden="true"><use href="#rail-list"/></svg>Complaint History</a></li><li><a class="nav-btn" href="admin-profile.html"><svg class="icon" aria-hidden="true"><use href="#rail-user"/></svg>My Profile</a></li><li><a class="nav-btn" href="admindetails.html"><svg class="icon" aria-hidden="true"><use href="#rail-shield"/></svg>Admin Details</a></li>
+        <li>
+          <button id="profile-btn" class="nav-btn" type="button" aria-expanded="false" aria-controls="profile-panel">
+            Account info
+          </button>
+        </li>
+        <li>
+          <button id="logout-btn" class="nav-btn nav-btn-danger" type="button">
+            Sign Out
+          </button>
+        </li>
+      </ul>
+
+      <!-- Admin Profile Panel -->
+      <section id="profile-panel" class="profile-panel" hidden aria-live="polite">
+        <h2 class="profile-title">Admin Info</h2>
+        <dl class="profile-details">
+          <dt>Role</dt>
+          <dd id="admin-profile-role">Administrator</dd>
+          <dt>Email</dt>
+          <dd id="admin-profile-email">admin@gmail.com</dd>
+        </dl>
+      </section>
+    </nav>
+
+    <!-- Main Content Layout -->
+    <div class="main-wrap">
+      <main class="wrap">
+        <header class="dashboard-header">
+          <div>
+            <h1>Complaint History</h1>
+            <p style="margin: 0.25rem 0 0 0; color: var(--text-muted);">Complete log of all campus complaints across every category from Pending to Resolved.</p>
+          </div>
+          <a href="admin-dashboard.html" class="btn btn-outline">← Active Dashboard</a>
+        </header>
+
+        <!-- History Table Card -->
+        <section class="card">
+          <div class="table-header">
+            <h2>All Complaint Records (All Categories)</h2>
+            <div class="filter-controls">
+              <input
+                type="text"
+                id="search-input"
+                class="filter-input"
+                placeholder="Search ID, category, admin, or details..."
+                aria-label="Search complaint history"
+              />
+              <select id="status-filter" class="filter-select" aria-label="Filter by status">
+                <option value="ALL">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed (Confidential)">Closed (Confidential)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="history-table-container">
+            <!-- Rendered via JS -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="dashboard-footer">
+    <p>&copy; 2026 CampusCare. Student Complaint Management System.</p>
+    <p class="developer-names">Developed by Alok PN, Adithya KV, Chethan G, Karthik M</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const historyContainer = document.getElementById('history-table-container');
+      const searchInput = document.getElementById('search-input');
+      const statusFilter = document.getElementById('status-filter');
+      const adminProfileEmail = document.getElementById('admin-profile-email');
+      const adminProfileRole = document.getElementById('admin-profile-role');
+
+      const loggedInAdmin = localStorage.getItem('loggedInAdminEmail') || 'principle@gmail.com';
+      if (adminProfileEmail) {
+        adminProfileEmail.textContent = loggedInAdmin;
+      }
+
+      if (adminProfileRole) {
+        const emailLower = loggedInAdmin.toLowerCase();
+        if (emailLower === 'principle@gmail.com') {
+          adminProfileRole.textContent = 'Principal';
+        } else if (emailLower === 'studentwelfare@gmail.com') {
+          adminProfileRole.textContent = 'Student Welfare Officer';
+        } else {
+          adminProfileRole.textContent = 'Administrator';
+        }
+      }
+
+      const profileBtn = document.getElementById('profile-btn');
+      const profilePanel = document.getElementById('profile-panel');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      if (profileBtn && profilePanel) {
+        profileBtn.addEventListener('click', () => {
+          const isHidden = profilePanel.hasAttribute('hidden');
+          if (isHidden) {
+            profilePanel.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profilePanel.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          if (confirm('Are you sure you want to log out?')) {
+            localStorage.removeItem('loggedInAdminEmail');
+            sessionStorage.removeItem('campuscareAdminToken');
+            sessionStorage.removeItem('campuscareAdminPortal');
+            window.location.href = 'login.html';
+          }
+        });
+      }
+
+      let allComplaints = [];
+
+      let adminDirectory=[];
+      function getAdminForCategory(category) {
+        const assigned=adminDirectory.filter(a=>!a.canManage && (a.assignedCategories||[]).includes(category));
+        return assigned.length?assigned.map(a=>(a.name||a.role)+' ('+a.email+')').join(', '):'Assigned staff (historical category)';
+      }
+
+      function isResolvedStatus(status) {
+        return status === 'Resolved' || status === 'Solved' || status === 'Resolved-Closed' || status === 'Closed (Confidential)';
+      }
+
+      function normalizeStatus(status) {
+        const val = status || 'Pending';
+        return val === 'Closed (Confidential)' ? 'Closed (Confidential)' : (isResolvedStatus(val) ? 'Resolved' : val);
+      }
+
+      function formatStatusDisplay(status) {
+        const val = status || 'Pending';
+        if (val === 'Resolved-Closed') return 'Resolved (Closed)';
+        if (val === 'Closed (Confidential)') return 'Closed (Confidential)';
+        if (val === 'Solved') return 'Resolved';
+        return val;
+      }
+
+      function getResolvedDateLabel(c) {
+        const currentStatus = c.status || 'Pending';
+        if (!isResolvedStatus(currentStatus)) {
+          return `<div class="unresolved-date-text">Not yet resolved</div>`;
+        }
+
+        const rawResolvedDate =
+          c.resolvedDate ||
+          c.resolvedAt ||
+          c.solvedDate ||
+          c.solvedAt ||
+          c.updatedAt ||
+          null;
+
+        const formattedResolved = rawResolvedDate
+          ? new Date(rawResolvedDate).toLocaleString()
+          : 'Date not recorded';
+
+        return `<div class="resolved-date-text">Resolved on:<br>${escapeHtml(formattedResolved)}</div>`;
+      }
+
+      function renderTable() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const selectedStatus = statusFilter.value;
+
+        const filtered = allComplaints.filter((c) => {
+          const rawStatus = c.status || 'Pending';
+          const normalizedStatus = normalizeStatus(rawStatus);
+
+          if (selectedStatus !== 'ALL' && normalizedStatus !== selectedStatus) {
+            return false;
+          }
+
+          if (!query) return true;
+
+          const assignedAdmin = getAdminForCategory(c.category);
+
+          const searchableText = [
+            c.id,
+            c.category,
+            assignedAdmin,
+            c.issue,
+            c.location,
+            c.building,
+            c.roomNo,
+            c.wardenName,
+            c.foodIssue,
+            c.subCategory,
+            c.driverName,
+            c.busNo,
+            c.phone,
+            c.comment,
+            c.userName,
+            c.usn,
+            rawStatus,
+            normalizedStatus
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+
+          return searchableText.includes(query);
+        });
+
+        if (filtered.length === 0) {
+          historyContainer.innerHTML = `
+            <div class="empty-state">
+              <p>No complaint history records match the current filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>Sl. No.</th>
+                <th>ID / Date</th>
+                <th>Category / Assigned Admin</th>
+                <th>Details</th>
+                <th style="width: 30%;">Comments & Support Notes</th>
+                <th>Status & Resolved Date</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        filtered.forEach((c, index) => {
+          const rawStatus = c.status || 'Pending';
+          const statusLabel = formatStatusDisplay(rawStatus);
+          let badgeClass = 'badge-pending';
+          if (rawStatus === 'In Progress') badgeClass = 'badge-progress';
+          if (isResolvedStatus(rawStatus)) badgeClass = 'badge-resolved';
+
+          const assignedAdmin = getAdminForCategory(c.category);
+
+          let subDetails = '';
+          if (c.issue) subDetails += `<strong>Issue:</strong> ${escapeHtml(c.issue)}<br>`;
+          if (c.location) subDetails += `<strong>Location:</strong> ${escapeHtml(c.location)}<br>`;
+          if (c.building) subDetails += `<strong>Building:</strong> ${escapeHtml(c.building)}<br>`;
+          if (c.roomNo) subDetails += `<strong>Room:</strong> ${escapeHtml(c.roomNo)}<br>`;
+          if (c.wardenName) subDetails += `<strong>Warden:</strong> ${escapeHtml(c.wardenName)}<br>`;
+          if (c.foodIssue) subDetails += `<strong>Food Issue:</strong> ${escapeHtml(c.foodIssue)}<br>`;
+          if (c.subCategory) subDetails += `<strong>Sub-category:</strong> ${escapeHtml(c.subCategory)}<br>`;
+          for(const [label,value] of Object.entries(c.customDetails||{})){if(value)subDetails += `<strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}<br>`;}
+          if (c.driverName) subDetails += `<strong>Driver:</strong> ${escapeHtml(c.driverName)}<br>`;
+          if (c.busNo) subDetails += `<strong>Bus No:</strong> ${escapeHtml(c.busNo)}<br>`;
+          if (c.phone) subDetails += `<strong>Phone:</strong> ${escapeHtml(c.phone)}<br>`;
+
+          const formattedDate = c.date ? new Date(c.date).toLocaleString() : 'N/A';
+
+          let priorityBadgeHtml = '';
+          if (c.category === 'Illegal Activities' || c.category === 'Safety and Security') {
+            priorityBadgeHtml = `<div class="badge badge-priority">High Priority</div><br>`;
+          }
+
+          const supportCount = c.supportCount || 1;
+          let supportBadgeHtml = '';
+          if (supportCount > 1) {
+            supportBadgeHtml = `<div class="badge badge-support" style="margin-bottom:0.5rem;">${supportCount} students supported this issue</div>`;
+          }
+
+          const initialUser = `${c.userName || 'Student'} (${c.usn || c.email || ''})`;
+          let notesContentHtml = `
+            <div class="comment-box">
+              <div class="comment-header">${escapeHtml(initialUser.toUpperCase())} — INITIAL COMPLAINT</div>
+              <div>${escapeHtml(c.comment || 'No initial comment')}</div>
+            </div>
+          `;
+
+          if (c.adminArchived && c.adminNote) {
+            notesContentHtml += `
+              <div class="comment-box">
+                <div class="comment-header">CONFIDENTIAL ADMIN CLOSURE NOTE</div>
+                <div>${escapeHtml(c.adminNote)}</div>
+              </div>
+            `;
+          }
+
+          if (c.supportNotes && c.supportNotes.length > 0) {
+            c.supportNotes.forEach((note) => {
+              const noteUser = `${note.userName || 'Student'} (${note.usn || note.email || ''})`;
+              const noteDate = note.date ? new Date(note.date).toLocaleString() : 'Recent';
+              notesContentHtml += `
+                <div class="comment-box">
+                  <div class="comment-header">${escapeHtml(noteUser.toUpperCase())} — SUPPORT NOTE (${escapeHtml(noteDate)})</div>
+                  <div>${escapeHtml(note.comment)}</div>
+                </div>
+              `;
+            });
+          }
+
+          const resolvedHtml = getResolvedDateLabel(c);
+
+          html += `
+            <tr>
+              <td><strong>${index + 1}</strong></td>
+              <td>
+                <strong style="color: var(--primary-color);">${escapeHtml(c.id)}</strong><br>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">${escapeHtml(formattedDate)}</span>
+              </td>
+              <td>
+                ${priorityBadgeHtml}
+                <strong>${escapeHtml(c.category || 'General')}</strong>
+                <div class="admin-tag">Admin: ${escapeHtml(assignedAdmin)}</div>
+              </td>
+              <td>
+                <div style="font-size: 0.875rem;">${subDetails || 'None'}</div>
+              </td>
+              <td>
+                ${supportBadgeHtml}
+                <div>
+                  <button class="btn btn-outline toggle-notes-btn" data-target="hist-notes-${escapeHtml(String(c.id))}" style="padding: 0.375rem 0.75rem; font-size: 0.8125rem;">View/Hide Comments & Notes</button>
+                  <div id="hist-notes-${escapeHtml(String(c.id))}" class="notes-drawer" style="display: none;">
+                    ${notesContentHtml}
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge ${badgeClass}">${escapeHtml(statusLabel)}</span>
+                ${resolvedHtml}
+              </td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table>`;
+        historyContainer.innerHTML = html;
+
+        document.querySelectorAll('.toggle-notes-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const targetId = e.currentTarget.getAttribute('data-target');
+            const drawer = document.getElementById(targetId);
+            if (drawer) {
+              drawer.style.display = drawer.style.display === 'none' ? 'block' : 'none';
+            }
+          });
+        });
+      }
+
+      async function loadHistory() {
+        try {
+          if(sessionStorage.getItem('campuscareAdminPortal')==='management'){window.location.replace('admindetails.html');return;}
+          const token=sessionStorage.getItem('campuscareAdminToken');
+          if(!token){window.location.replace('admin-signin.html');return;}
+          const headers={Authorization:'Bearer '+token};
+          const directory=await fetch('http://localhost:5000/api/admin-details',{headers});
+          const directoryData=await directory.json();
+          if(directory.status===401){window.location.replace('admin-signin.html');return;}
+          adminDirectory=directoryData.admins||[];
+          const response = await fetch('http://localhost:5000/api/admin-complaints',{headers});
+          const data = await response.json();
+          if (!data.success) {
+            historyContainer.innerHTML = `<div class="empty-state"><p>Failed to load complaint history from database.</p></div>`;
+            return;
+          }
+
+          // Show all complaint categories in history for both admins
+          const complaints = [...(data.complaints || [])];
+          complaints.sort((a, b) => new Date(b.date) - new Date(a.date));
+          allComplaints = complaints;
+          renderTable();
+        } catch (err) {
+          console.error('Error loading complaint history:', err);
+          historyContainer.innerHTML = `<div class="empty-state"><p>Could not connect to backend server.</p></div>`;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      searchInput.addEventListener('input', renderTable);
+      statusFilter.addEventListener('change', renderTable);
+
+      loadHistory();
+    });
+  </script>
+</body>
+</html>

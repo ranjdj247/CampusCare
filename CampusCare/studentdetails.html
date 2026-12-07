@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusCare | Student Details</title>
+<style>
+:root{--primary:#2563eb;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--radius:10px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.layout{display:flex;min-height:100vh}.sidebar{width:280px;flex-shrink:0;background:white;border-right:1px solid var(--border);padding:32px 20px}.brand{font-size:20px;font-weight:700;color:var(--primary);padding-left:8px;margin-bottom:24px}.nav{display:flex;flex-direction:column;gap:10px}.nav-btn{display:block;width:100%;text-align:left;padding:13px 16px;border:1px solid var(--border);border-radius:6px;background:white;font-size:15px;color:var(--text);font-weight:500}.nav-btn:hover{background:var(--bg)}.active{background:#eff6ff;color:var(--primary);border-color:#bfdbfe}.danger-nav{background:#fef2f2;color:var(--danger);border-color:#fecaca}
+main{flex:1;min-width:0;padding:40px}.wrap{max-width:1100px;margin:auto}.header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}h1{font-size:30px;line-height:1.2;letter-spacing:-.03em;margin:0 0 6px}h2{font-size:19px;margin:0 0 12px}p{margin:0;color:var(--muted)}.card,.stat{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px #00000008;margin-bottom:20px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stat{padding:19px}.stat span{color:var(--muted);font-size:14px;font-weight:600}.stat strong{display:block;font-size:28px;margin-top:4px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid transparent;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap}.primary{background:var(--primary);color:white}.primary:hover{background:#1d4ed8}.outline{background:white;border-color:var(--border);color:var(--text)}.danger{background:#fef2f2;border-color:#fecaca;color:var(--danger)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}label{display:block;font-size:14px;font-weight:600}input{display:block;width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;background:white;color:var(--text)}input:focus{outline:2px solid #bfdbfe;border-color:var(--primary)}.full{grid-column:1/-1}.upload{padding:18px;border:1px dashed #94a3b8;border-radius:8px;background:var(--bg)}.small{font-size:13px;color:var(--muted)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.message{padding:12px 16px;border-radius:6px;margin:0 0 16px;overflow-wrap:anywhere}.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}.batch{border:1px solid var(--border);border-radius:8px;margin-bottom:12px;overflow:hidden}.batch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#fff}.expand{display:flex;flex:1;align-items:center;gap:12px;text-align:left;border:0;background:none;padding:8px;color:var(--text);min-width:0}.expand strong{font-size:16px;overflow-wrap:anywhere}.expand small{display:block;color:var(--muted)}.chevron{font-size:21px;color:var(--primary);width:16px}.count{font-size:12px;color:#1d4ed8;background:#eff6ff;border-radius:20px;padding:4px 10px;white-space:nowrap}.table-wrap{overflow:auto;border-top:1px solid var(--border)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px}th{background:var(--bg);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:36px 16px;color:var(--muted)}.login-card{max-width:520px}.login-card label{margin:14px 0}.branch-heading{font-size:15px;margin:22px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.branch-heading:first-child{margin-top:0}
+@media(max-width:800px){.layout{display:block}.sidebar{width:100%;border-right:0;border-bottom:1px solid var(--border);padding:16px}.brand{margin-bottom:12px}.nav{flex-direction:row;flex-wrap:wrap}.nav-btn{width:auto;padding:8px 12px}main{padding:20px}.header{align-items:flex-start;flex-wrap:wrap}.metrics{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.stat span{font-size:12px}.card{padding:16px}.form-grid{grid-template-columns:1fr}.batch-row{flex-wrap:wrap}.expand{flex-basis:65%}}
+select{display:block;width:100%;margin-top:6px;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;background:white;color:var(--text);font:inherit}
+.symbols { position:absolute; width:0; height:0; overflow:hidden; }
+.icon { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.portal-header { height:70px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--border); }
+.wordmark { display:flex; align-items:center; gap:9px; font-size:25px; font-weight:500; letter-spacing:-.8px; }
+.wordmark b { color:var(--blue); font-weight:600; }
+.wordmark .icon { width:35px; height:35px; }
+.portal-header .brand, .portal-header .subtitle { margin:0; padding:0; font-size:13px; color:var(--muted); font-weight:600; }
+.layout { display:grid; grid-template-columns:225px minmax(0,1fr); min-height:calc(100vh - 70px); }
+aside, .sidebar { width:auto; padding:28px 14px; background:white; border-right:1px solid var(--border); }
+aside nav, .sidebar .nav { position:sticky; top:98px; display:grid; gap:9px; }
+.nav-btn { display:flex; align-items:center; gap:12px; padding:14px 12px; border:0; border-radius:10px; font-size:14px; font-weight:600; background:transparent; color:var(--text); text-align:left; }
+.nav-btn.active { background:linear-gradient(135deg,#0871ff,#0754e8); color:white; box-shadow:0 4px 10px #0759ee22; }
+.nav-btn:not(.active):hover { background:#edf4ff; }
+.nav-btn.logout, .nav-btn.danger { margin-top:12px; border-top:1px solid var(--border); }
+nav:not(:has(#staff-dashboard:not([hidden]))) .staff-only { display:none; }
+
+*{box-sizing:border-box}
+:root{--blue:#0759ee;--primary:#0759ee;--primary-color:#0759ee;--text:#101828;--muted:#536581;--border:#dbe5f2;--bg:#f5f8fc}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;background:#f5f8fc;color:#101828;margin:0}
+.portal-header .wordmark{color:#101828}.portal-header .brand{color:#536581}
+.layout,.layout-wrapper{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.sidebar,.side-nav{width:auto;background:white;border-right:1px solid #dfe7f2;padding:28px 14px}
+.side-nav .nav-btn,.sidebar .nav-btn{display:flex;align-items:center;gap:12px;border:0;width:100%;text-decoration:none;padding:13px 14px;border-radius:10px;font:600 14px/1.4 Inter,system-ui,sans-serif;color:#17253a;background:transparent}
+.side-nav .nav-btn.active,.sidebar .nav-btn.active{color:white;background:linear-gradient(120deg,#0874ff,#0754e8);box-shadow:0 4px 12px #0759ee24}
+.side-nav .nav-btn:not(.active):hover,.sidebar .nav-btn:not(.active):hover{background:#edf4ff}
+[hidden]{display:none!important}
+main,.main-wrap{min-width:0;max-width:none;padding:clamp(16px,2.5vw,36px)}
+.main-wrap main{padding:0}.wrap{max-width:1240px;margin:auto}
+.heading,.wrap>.header,.dashboard-header{position:relative;overflow:hidden;padding:clamp(20px,3vw,34px);border:1px solid #cbdff7;border-radius:18px;margin:0 0 22px;background:radial-gradient(ellipse at 92% 0%,#bedcff 0,transparent 55%),linear-gradient(100deg,#fff,#e9f4ff)}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.16;color:#102441}h2{letter-spacing:-.025em}
+.card,.stat,#directory-panel,.batch{background:white;border:1px solid #dbe5f2;border-radius:16px;box-shadow:0 5px 16px #284e790c}
+#directory-panel{padding:clamp(16px,2vw,28px)}
+.creation>summary{cursor:pointer;list-style:none;color:#0759ee;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}
+.creation>summary::after{content:"+";margin-left:auto;font-size:24px}.creation[open]>summary::after{content:"−"}
+.creation[open]>summary{border-bottom:1px solid #dbe5f2;padding-bottom:12px;margin-bottom:16px}
+.manage-card,.table-header{padding:22px}.manage-card input:not([type=checkbox]),.manage-card select,input[type=search],.filter-input,.filter-select{border-radius:9px;border-color:#bfcee0}
+.btn{border-radius:9px}.stat{border-top:3px solid #0759ee;padding:18px}.stat strong{color:#0759ee;font-variant-numeric:tabular-nums}
+.checks label{background:#f2f7ff;border-radius:8px;padding:6px 10px}
+#history-table-container{overflow-x:auto}thead th{background:#eaf2ff;color:#19395f}
+.nav-list{position:sticky;top:96px}.table-header,.filter-controls,.header,.directory-head{flex-wrap:wrap}
+:focus-visible{outline:3px solid #78acff;outline-offset:3px}
+@media(min-width:1150px){.category-page .management-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.category-page .management-grid>:last-child{grid-column:1/-1}}
+@media(max-width:900px){.layout,.layout-wrapper{display:block}.sidebar,.side-nav{width:100%;padding:9px 12px;border-bottom:1px solid #dbe5f2}.sidebar .nav,.side-nav .nav-list{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}.sidebar .nav-btn,.side-nav .nav-btn{width:auto;padding:8px;font-size:13px}.main-wrap{max-width:none}.portal-header{padding:0 16px}.nav-btn.danger{margin-top:0}.filter-input,.filter-select,.search{max-width:100%}}
+</style>
+</head>
+<body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="rail-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z" fill="#0759ee" stroke="none"/><path d="m7 12 3 3 6-6" stroke="white" stroke-width="2.2"/></symbol>
+<symbol id="rail-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol><symbol id="rail-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/></symbol><symbol id="rail-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="rail-help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol><symbol id="rail-profile-icon-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-4-4 4 4-4 4"/></symbol><symbol id="rail-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M4 12l1 6a8 8 0 0 0 14-2"/></symbol><symbol id="rail-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="rail-add" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M13 3v5h5M13 3l5 5v4M15 17h6m-3-3v6"/></symbol><symbol id="rail-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol></defs></svg><header class="portal-header"><div class="wordmark"><svg class="icon" aria-hidden="true"><use href="#rail-shield"/></svg><span>Campus<b>Care</b></span></div><div class="brand">Main Admin Portal</div></header>
+<div class="layout">
+  <aside class="sidebar">
+    
+    <nav class="nav" aria-label="Admin navigation">
+      <a class="nav-btn" href="admin-profile.html"><svg class="icon" aria-hidden="true"><use href="#rail-user"/></svg>My Profile</a>
+      <a class="nav-btn active" href="studentdetails.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#rail-user"/></svg>Student Details</a>
+      <a class="nav-btn" href="admindetails.html"><svg class="icon" aria-hidden="true"><use href="#rail-shield"/></svg>Admin Details</a>
+      <a class="nav-btn" href="complaintdetails.html"><svg class="icon" aria-hidden="true"><use href="#rail-list"/></svg>Complaint Details</a>
+      <button class="nav-btn danger-nav" id="logout"><svg class="icon" aria-hidden="true"><use href="#rail-profile-icon-logout"/></svg>Sign Out</button>
+    </nav>
+  </aside>
+  <main><div class="wrap">
+    <header class="header"><div><h1>Student Details</h1><p>Manage official student records used to verify registration.</p></div><button class="btn primary" id="add" hidden>+ Add New Student</button></header>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <section class="card login-card" id="login-panel">
+      <h2>Main Admin verification</h2><p class="small">Only the Main Admin can access official student records.</p>
+      <form id="login-form">
+        <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Verify Main Admin</button>
+      </form>
+    </section>
+    <div id="manager" hidden>
+      <section class="metrics" aria-label="Student record summary">
+        <div class="stat"><span>Total Students</span><strong id="total">0</strong></div>
+        <div class="stat"><span>Uploaded Batches</span><strong id="batch-count">0</strong></div>
+        <div class="stat"><span>Branches</span><strong id="branch-count">0</strong></div>
+      </section>
+      <section class="card" id="upload-panel" hidden>
+        <h2>Add New Student Batch</h2><p>Upload the official name, USN, admission year, branch and semester for each student.</p>
+        <form id="upload-form">
+          <div class="form-grid">
+            <label>Branch<select name="branch" id="branch-select" required><option value="">Select branch</option><option value="CSE">Computer Science and Engineering (CSE)</option><option value="ISE">Information Science and Engineering (ISE)</option><option value="ECE">Electronics and Communication Engineering (ECE)</option><option value="ME">Mechanical Engineering (ME)</option><option value="CE">Civil Engineering (CE)</option><option value="AIML">Artificial Intelligence and Machine Learning (AIML)</option></select></label>
+            <label>Batch / Admission Year<input name="year" type="number" min="1900" id="year" placeholder="e.g. 2024" required></label>
+            <label class="full upload">Select CSV file<input type="file" name="file" accept=".csv,text/csv" required><span class="small">Required headings: name, usn, admission_year, branch, semester · Maximum 5 MB</span></label>
+          </div>
+          <div class="actions"><button type="submit" class="btn primary">Upload batch</button><button type="button" class="btn outline" id="cancel">Cancel</button><a class="btn outline" id="template-link" download="sample_students.csv" href="data:text/csv;charset=utf-8,name%2Cusn%2Cadmission_year%2Cbranch%2Csemester%0AExample%20Student%2C4KV24CS001%2C2024%2CCSE%2C5">Download CSV template</a></div>
+        </form>
+      </section>
+      <section class="card"><h2>Uploaded Student Batches</h2><p class="small" style="margin-bottom:20px">Select a batch to view its students. Delete only batches that are no longer eligible for registration.</p><div id="batches" class="empty">Loading student batches…</div></section>
+    </div>
+  </div></main>
+</div>
+<script>
+'use strict';
+const API = 'http://localhost:5000/api';
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('campuscareAdminToken') || '';
+$('year').max = new Date().getFullYear();
+function message(text, type='info') { const m=$('message'); m.textContent=text; m.className='message '+type; m.hidden=false; }
+function lock() { token=''; sessionStorage.removeItem('campuscareAdminToken'); sessionStorage.removeItem('campuscareAdminPortal'); $('manager').hidden=true; $('add').hidden=true; $('login-panel').hidden=false; $('batches').replaceChildren(); }
+async function api(path, options={}) {
+  const headers = {...options.headers};
+  if(token) headers.Authorization='Bearer '+token;
+  let response;
+  try { response=await fetch(API+path,{...options,headers}); }
+  catch { throw new Error('Cannot connect to CampusCare. Start CampusCare.py and try again.'); }
+  const data=await response.json().catch(()=>({message:'Server returned an unexpected response.'}));
+  if(response.status===401 && path!=='/management-signin') lock();
+  if(response.status===403){$('manager').hidden=true;$('add').hidden=true;$('batches').replaceChildren();if(path!=='/management-signin'){window.location.replace('admindetails.html');}}
+  if(!response.ok || !data.success) throw new Error(data.message || 'Request failed.');
+  return data;
+}
+function element(tag, text, className) { const node=document.createElement(tag); if(text!==undefined) node.textContent=text; if(className) node.className=className; return node; }
+async function refresh() {
+  const data=await api('/student-batches');
+  sessionStorage.setItem('campuscareAdminPortal','management');
+  const batches=data.batches;
+  $('total').textContent=batches.reduce((sum,b)=>sum+b.students.length,0);
+  $('batch-count').textContent=batches.length;
+  $('branch-count').textContent=new Set(batches.map(b=>b.branch)).size;
+  const list=$('batches');list.replaceChildren();list.className='';
+  if(!batches.length){list.append(element('p','No student batches yet. Click Add New Student to upload your first CSV.','empty'));return;}
+  let currentBranch=null;
+  for(const batch of batches){
+    if(currentBranch!==batch.branch){currentBranch=batch.branch;list.append(element('h3',currentBranch,'branch-heading'));}
+    const card=element('article',undefined,'batch');
+    const row=element('div',undefined,'batch-row');
+    const expand=element('button',undefined,'expand');expand.type='button';expand.setAttribute('aria-expanded','false');
+    const arrow=element('span','▸','chevron');const label=element('span');label.append(element('strong',String(batch.year)+' Batch'),element('small','Admission year '+batch.year));
+    expand.append(arrow,label);
+    const count=element('span',batch.students.length+' students','count');
+    const update=element('button','Sync CSV','btn outline');update.type='button';
+    update.setAttribute('aria-expanded','false');
+    const del=element('button','Delete','btn danger');del.type='button';
+    const updateForm=element('form');updateForm.hidden=true;updateForm.style.cssText='padding:16px;border-top:1px solid var(--border);background:var(--bg)';
+    const updateLabel=element('label','Upload updated CSV for '+batch.branch+' '+batch.year);
+    const fileInput=element('input');fileInput.type='file';fileInput.name='file';fileInput.accept='.csv,text/csv';fileInput.required=true;updateLabel.append(fileInput);
+    const hint=element('p','Upload the complete current roster, including branch and semester. New students are added, name and semester corrections are updated, and missing USNs lose access.','small');
+    const updateActions=element('div',undefined,'actions');updateActions.style.marginTop='12px';
+    const uploadButton=element('button','Preview synchronization','btn primary');uploadButton.type='submit';
+    const cancelUpdate=element('button','Cancel','btn outline');cancelUpdate.type='button';
+    updateActions.append(uploadButton,cancelUpdate);updateForm.append(updateLabel,hint,updateActions);
+    update.addEventListener('click',()=>{updateForm.hidden=!updateForm.hidden;update.setAttribute('aria-expanded',String(!updateForm.hidden));if(!updateForm.hidden)fileInput.focus();});
+    cancelUpdate.addEventListener('click',()=>{updateForm.reset();updateForm.hidden=true;update.setAttribute('aria-expanded','false');});
+    updateForm.addEventListener('submit',async e=>{
+      e.preventDefault();
+      uploadButton.disabled=true;update.disabled=true;del.disabled=true;cancelUpdate.disabled=true;
+      const formData=new FormData(updateForm);
+      try{
+        formData.set('preview','true');
+        const endpoint='/student-batches/'+batch.id+'/update';
+        const preview=await api(endpoint,{method:'POST',body:formData});
+        if(!confirm(`Synchronize ${batch.branch} ${batch.year}?\n\nNew students: ${preview.added}\nUpdated student details: ${preview.updated}\nRemoved students: ${preview.removed}\nUnchanged students: ${preview.unchanged}\n\nMissing USNs will lose access. Complaint history and registered accounts are retained. Continue?`))return;
+        formData.delete('preview');
+        formData.set('previewToken',preview.previewToken);
+        const result=await api(endpoint,{method:'POST',body:formData});
+        await refresh();message(result.message,'success');
+      }catch(error){message(error.message,'error');}
+      finally{uploadButton.disabled=false;update.disabled=false;del.disabled=false;cancelUpdate.disabled=false;}
+    });
+    const tableWrap=element('div',undefined,'table-wrap');tableWrap.hidden=true;
+    const table=element('table');const head=element('thead');const hr=element('tr');for(const column of ['#','Student name','USN','Semester']) hr.append(element('th',column));head.append(hr);table.append(head);
+    const body=element('tbody');batch.students.forEach((student,i)=>{const tr=element('tr');tr.append(element('td',i+1),element('td',student.name),element('td',student.usn),element('td',student.semester ?? 'Sync required'));body.append(tr);});table.append(body);tableWrap.append(table);
+    expand.addEventListener('click',()=>{tableWrap.hidden=!tableWrap.hidden;expand.setAttribute('aria-expanded',String(!tableWrap.hidden));arrow.textContent=tableWrap.hidden?'▸':'▾';});
+    del.addEventListener('click',async()=>{if(!confirm(`Delete ${batch.branch} ${batch.year} batch (${batch.students.length} students)? This revokes registration and student access for this batch. Existing accounts and complaint history are retained.`))return;del.disabled=true;try{const result=await api('/student-batches/'+batch.id,{method:'DELETE'});await refresh();message(result.message,'success');}catch(e){message(e.message,'error');}finally{del.disabled=false;}});
+    row.append(expand,count,update,del);card.append(row,updateForm,tableWrap);list.append(card);
+  }
+}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const data=await api('/management-signin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});token=data.token;sessionStorage.setItem('campuscareAdminToken',token);sessionStorage.setItem('campuscareAdminPortal','management');localStorage.removeItem('loggedInAdminEmail');$('password').value='';await refresh();$('login-panel').hidden=true;$('manager').hidden=false;$('add').hidden=false;$('message').hidden=true;}catch(error){lock();message(error.message,'error');}finally{button.disabled=false;}});
+$('add').addEventListener('click',()=>{$('upload-panel').hidden=!$('upload-panel').hidden;if(!$('upload-panel').hidden)$('upload-form').elements.branch.focus();});
+$('cancel').addEventListener('click',()=>{$('upload-form').reset();$('upload-panel').hidden=true;});
+$('template-link').addEventListener('click',e=>{const branch=$('branch-select').value||'CSE';const year=$('year').value||'2024';e.currentTarget.href='data:text/csv;charset=utf-8,'+encodeURIComponent('name,usn,admission_year,branch,semester\nExample Student,4KV24CS001,'+year+','+branch+',5\n');});
+$('upload-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const result=await api('/student-batches',{method:'POST',body:new FormData(e.target)});e.target.reset();$('upload-panel').hidden=true;await refresh();message(result.message,'success');}catch(error){message(error.message,'error');}finally{button.disabled=false;}});
+$('logout').addEventListener('click',()=>{token='';sessionStorage.removeItem('campuscareAdminToken');sessionStorage.removeItem('campuscareAdminPortal');localStorage.removeItem('loggedInAdminEmail');window.location.href='login.html';});
+if(token){refresh().then(()=>{$('login-panel').hidden=true;$('manager').hidden=false;$('add').hidden=false;}).catch(error=>message(error.message,'error'));}
+</script>
+</body>
+</html>

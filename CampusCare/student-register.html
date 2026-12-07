@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare | Student Registration</title>
+  <style>
+:root{color-scheme:light;--blue:#2459ef;--ink:#111;--border:#dedee4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 18px;background:#f6f6f8;color:var(--ink);font-family:Arial,system-ui,sans-serif;font-size:15px}
+.form-container,main{width:100%;max-width:490px}
+.card,main{position:relative;isolation:isolate;overflow:hidden;background:#fff;border:1px solid #fff;border-radius:26px;padding:44px 36px 32px;box-shadow:0 24px 70px -32px #a6b2f3a0,0 2px 10px #171c3210}
+.card::before,main::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:245px;background:radial-gradient(ellipse at 50% 0%,#dce3ff 0%,transparent 73%),linear-gradient(#c3cff855 1px,transparent 1px),linear-gradient(90deg,#c3cff855 1px,transparent 1px);background-size:auto,39px 39px,39px 39px;mask-image:linear-gradient(#000,transparent 92%);pointer-events:none}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-size:23px;font-weight:750;letter-spacing:-.7px;margin:0 0 22px;color:#111}
+.brand-mark{width:29px;height:29px;background:var(--blue);border-radius:9px;display:grid;place-items:center;color:white;box-shadow:0 4px 9px #2459ef33}
+.brand-mark svg{width:19px;height:19px}
+h1{font-size:clamp(27px,5vw,34px);font-weight:750;letter-spacing:-1.5px;text-align:center;line-height:1.12;margin:0 0 10px}
+.subtitle,main>p:not(#message){text-align:center;color:#111;font-size:14px;line-height:1.5;margin:0 0 29px}
+.form-group{margin-bottom:17px;min-width:0}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 7px;color:#111}
+input,select{font:inherit;display:block;width:100%;height:49px;padding:0 14px;color:#111;background:#fff;border:1px solid var(--border);border-radius:11px;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#111;opacity:.52}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2459ef18}
+.password-wrap{position:relative}.password-wrap input{padding-right:72px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:0;color:#111;font-size:13px;font-weight:600;padding:8px;cursor:pointer}
+.btn,#verifyButton{display:block;width:100%;border:1px solid #1c48d1;border-radius:11px;background:var(--blue);color:#fff;font:inherit;font-weight:650;padding:14px;min-height:49px;cursor:pointer;box-shadow:0 3px 8px #2459ef25;transition:background .15s}
+.btn:hover,#verifyButton:hover{background:#1949d5}.btn:disabled,#verifyButton:disabled{opacity:.6;cursor:wait}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.footer-link,main>a{display:block;text-align:center;font-size:14px;line-height:1.6;margin-top:23px;color:#111}
+a{color:#111;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.message,#message{font-size:13px;color:#111!important;line-height:1.5;margin:12px 0 0;text-align:center;overflow-wrap:anywhere}
+.message:not([hidden]),#message:not(:empty){padding:10px;background:#f2f4fa;border-radius:9px}
+[hidden]{display:none!important}
+.demo{padding:15px;margin:0 0 22px;text-align:center;background:#f2f5ff;border:1px solid #dce3fe;border-radius:12px;font-size:13px;line-height:1.5;color:#111}
+.demo strong{display:block;font-size:27px;letter-spacing:5px;margin:6px 0}
+#otp{text-align:center;font-size:22px;font-weight:600;letter-spacing:.27em;margin-bottom:17px}
+.register .card{padding-top:30px}.register .brand{margin-bottom:15px}.register .subtitle{margin-bottom:20px}.register .form-group{margin-bottom:13px}.register input,.register select{height:45px}
+@media(max-width:500px){body{padding:18px 12px}.card,main{padding:34px 23px 25px;border-radius:20px}.register .card{padding:25px 21px}.brand{font-size:21px}}
+</style>
+</head>
+<body class="register">
+  <div class="form-container">
+    <div class="card">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-6 4V5Z"/><path d="m8 10 3 3 5-5"/></svg></span>CampusCare</div>
+      <h1>Create your account</h1>
+      <p class="subtitle">Your name, USN, branch and semester must match the official student records uploaded by your college.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" required placeholder="e.g. Alok">
+        </div>
+
+        <div class="form-group">
+          <label for="usn">USN *</label>
+          <input type="text" id="usn" required placeholder="e.g. 4kv24cs011">
+        </div>
+
+        <div class="form-group">
+          <label for="branch">Branch *</label>
+          <select id="branch" required>
+            <option value="">Select branch</option>
+            <option value="CSE">Computer Science and Engineering (CSE)</option>
+            <option value="ISE">Information Science and Engineering (ISE)</option>
+            <option value="ECE">Electronics and Communication Engineering (ECE)</option>
+            <option value="ME">Mechanical Engineering (ME)</option>
+            <option value="CE">Civil Engineering (CE)</option>
+            <option value="AIML">Artificial Intelligence and Machine Learning (AIML)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="semester">Semester *</label>
+          <select id="semester" required>
+            <option value="">Select semester</option>
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <option value="4">4th Semester</option>
+            <option value="5">5th Semester</option>
+            <option value="6">6th Semester</option>
+            <option value="7">7th Semester</option>
+            <option value="8">8th Semester</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Gmail Address *</label>
+          <input type="email" id="email" required placeholder="student@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <div class="password-wrap"><input type="password" id="password" autocomplete="new-password" required placeholder="Create a password"><button type="button" class="password-toggle" aria-controls="password" aria-pressed="false">Show</button></div>
+        </div>
+
+        <button type="submit" class="btn">Continue to verification</button>
+        <div id="formMessage" class="message" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <div class="footer-link">
+        Already have an account? <a href="student-signin.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msgDiv = document.getElementById('formMessage');
+      msgDiv.hidden = true;
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        usn: document.getElementById('usn').value.trim(),
+        branch: document.getElementById('branch').value,
+        semester: document.getElementById('semester').value,
+        email: document.getElementById('email').value.trim().toLowerCase(),
+        password: document.getElementById('password').value
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        msgDiv.hidden = false;
+        if (data.success && data.challenge && data.demo_otp) {
+          msgDiv.style.color = '#38a169';
+          msgDiv.textContent = data.message;
+          const verification = new URLSearchParams({challenge: data.challenge, demo: data.demo_otp});
+          window.location.href = 'gmailverification.html#' + verification.toString();
+        } else {
+          msgDiv.style.color = '#e53e3e';
+          msgDiv.textContent = data.success ? 'Please install the updated OTP backend.' : data.message;
+        }
+      } catch (err) {
+        console.error(err);
+        msgDiv.hidden = false;
+        msgDiv.style.color = '#e53e3e';
+        msgDiv.textContent = 'Network error connecting to backend server.';
+      }
+    });
+    document.querySelector(".password-toggle").addEventListener("click", function () {
+    const password = document.getElementById("password");
+    const show = password.type === "password";
+    password.type = show ? "text" : "password";
+    this.textContent = show ? "Hide" : "Show";
+    this.setAttribute("aria-pressed", String(show));
+  });
+  </script>
+</body>
+</html>

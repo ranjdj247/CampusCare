@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>CampusCare | Building Better Campuses Together</title>
+  <style>
+    :root{--blue:#0758e8;--blue-dark:#0648c4;--ink:#101828;--muted:#344765;--line:#dfe6f0;--pale:#eff6ff;--navy:#0e1b37;--shadow:0 10px 28px rgba(16,40,80,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid #8bb5ff;outline-offset:3px;border-radius:8px}
+    .site-header{height:68px;position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #e8edf4}.nav-wrap{max-width:1100px;height:100%;padding:0 24px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:inline-flex;align-items:center;gap:10px;font-size:25px;font-weight:780;letter-spacing:-1px}.brand-mark{width:34px;height:38px;color:#fff;display:grid;place-items:center;background:linear-gradient(150deg,#1378ff,#0344c9);clip-path:polygon(50% 0,96% 16%,92% 69%,50% 100%,8% 69%,4% 16%);filter:drop-shadow(0 3px 4px #0648c455)}.brand-mark svg{width:22px;height:22px}.brand span:last-child{color:var(--blue)}.brand b{color:var(--ink)}
+    .nav-links{display:flex;align-items:center;gap:34px;font-size:14px;font-weight:650}.nav-links a:not(.nav-cta){padding:9px 0;position:relative}.nav-links a:not(.nav-cta):hover,.nav-links a[aria-current=page]{color:var(--blue)}.nav-links a[aria-current=page]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);border-radius:3px}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(110deg,#0874f9,#064dcc);color:#fff!important;font-weight:700;border:1px solid #0757d8;box-shadow:0 3px 7px #0758e82a;transition:transform .16s,box-shadow .16s,background .16s}.nav-cta{padding:10px 20px;border-radius:9px}.btn{padding:12px 20px;min-height:44px;border-radius:9px;font-size:14px}.btn:hover,.nav-cta:hover{transform:translateY(-1px);box-shadow:0 7px 16px #0758e83b}.btn-outline{background:#fff;color:var(--ink)!important;border:1px solid #174dbb;box-shadow:none}.btn-outline:hover{background:#f2f7ff}
+    .hero{min-height:328px;position:relative;overflow:hidden;background:linear-gradient(90deg,#f0f7ff 0%,rgba(242,248,255,.98) 40%,rgba(242,248,255,.76) 59%,rgba(242,248,255,.25) 100%),linear-gradient(180deg,transparent 78%,#dff0ff 78%),repeating-linear-gradient(90deg,transparent 0 46px,#c5dffa 47px 49px,transparent 50px 76px),repeating-linear-gradient(0deg,transparent 0 39px,#c5dffa 40px 42px,transparent 43px 72px),linear-gradient(120deg,#eaf5ff,#b5d8f3);background-size:auto,auto,48% 48%,48% 48%,48% 100%;background-position:center,right bottom,right bottom,right bottom,right center;background-repeat:no-repeat}.hero::after{content:"";position:absolute;inset:auto 0 0 53%;height:40px;background:linear-gradient(90deg,#a8d796,#d8efc4 35%,#94ce7a 65%,#d2e8bd);opacity:.8;clip-path:polygon(0 100%,8% 30%,14% 100%,22% 5%,32% 100%,44% 42%,51% 100%,67% 12%,76% 100%,88% 37%,100% 100%);pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:1100px;min-height:328px;padding:42px 24px;margin:auto;display:flex;align-items:center}.hero-copy{max-width:460px}.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.045em;font-weight:780;color:var(--blue);margin:0 0 12px}.hero h1{font-size:clamp(34px,4.2vw,44px);letter-spacing:-1.8px;line-height:1.07;margin:0 0 13px;max-width:460px}.hero-copy>p:not(.eyebrow){font-size:16px;line-height:1.48;color:#18304f;margin:0 0 18px;max-width:460px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .portals{max-width:1100px;margin:auto;padding:20px 24px 26px}.section-heading{text-align:center;margin:0 0 21px}.section-heading h2{font-size:29px;letter-spacing:-.8px;margin:0 0 4px}.section-heading p{margin:0;color:var(--muted);font-size:15px}.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.portal-card{min-height:178px;border:1px solid var(--line);border-radius:15px;padding:20px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}.portal-content{display:flex;align-items:center;gap:16px;margin-bottom:17px}.portal-icon{flex:0 0 68px;width:68px;height:68px;border-radius:14px;background:#e9f3ff;color:var(--blue);display:grid;place-items:center}.portal-icon svg{width:39px;height:39px}.portal-card h3{font-size:21px;letter-spacing:-.35px;margin:0 0 4px}.portal-card p{font-size:13px;line-height:1.4;color:#18304f;margin:0}.portal-card .btn{margin-top:auto;width:100%}
+    .info-section{max-width:1100px;margin:0 auto;padding:34px 24px 10px;scroll-margin-top:80px}.info-card{border:1px solid var(--line);border-radius:16px;padding:30px;background:linear-gradient(135deg,#f1f7ff,#fff);box-shadow:0 5px 18px #17365c0b}.info-card h2{font-size:26px;letter-spacing:-.6px;margin:0 0 10px}.info-card p{font-size:15px;color:var(--muted);line-height:1.65;margin:0;max-width:780px}.support-card{background:#f5f8fd}.footer{margin-top:38px;background:linear-gradient(120deg,#0e1b37,#12284a);color:#fff}.footer-inner{max-width:1100px;margin:auto;padding:23px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footer-brand{font-size:21px;font-weight:760;letter-spacing:-.5px}.copyright,.developers{font-size:13px;color:#e3ebf9}.footer-meta{display:flex;gap:7px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.mobile-menu{display:none}
+    @media(max-width:760px){.site-header{height:auto;min-height:64px}.nav-wrap{padding:12px 18px;flex-wrap:wrap;gap:10px}.brand{font-size:22px}.nav-links{gap:18px;font-size:13px}.nav-cta{padding:9px 13px}.hero,.hero-inner{min-height:300px}.hero{background-size:auto,auto,48% 48%,48% 48%,48% 100%;background-position:center,right bottom,right bottom,right bottom,right center}.hero-inner{padding:35px 22px}.hero-copy{max-width:430px}.portal-grid{grid-template-columns:1fr;max-width:520px;margin:auto}.portal-card{min-height:160px}.info-section{padding:25px 18px 0}.footer-inner{padding:22px 18px;justify-content:center;text-align:center}.footer-meta{justify-content:center}}
+    @media(max-width:480px){.nav-wrap{justify-content:center}.brand{width:100%;justify-content:center}.nav-links{width:100%;justify-content:center;gap:15px;flex-wrap:wrap}.nav-links a{font-size:12px}.nav-cta{padding:8px 11px}.hero h1{font-size:35px}.hero-copy>p:not(.eyebrow){font-size:15px}.portals{padding:24px 16px}.section-heading h2{font-size:25px}.portal-card{padding:17px}.portal-icon{width:60px;height:60px;flex-basis:60px}.footer-meta{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body id="home">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="CampusCare home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 7 3v5c0 4.6-3 7.8-7 10-4-2.2-7-5.4-7-10V6l7-3Z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg></span><span><b>Campus</b>Care</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#about">About</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner"><div class="hero-copy">
+        <p class="eyebrow">Your campus. Your voice.</p>
+        <h1 id="hero-title">Building a better campus, together.</h1>
+        <p>Report campus issues, support common concerns and track their resolution — all in one place.</p>
+        <div class="hero-actions"><a class="btn btn-outline" href="#about">Learn More</a></div>
+      </div></div>
+    </section>
+
+    <section class="portals" id="portals" aria-labelledby="portal-heading">
+      <div class="section-heading"><h2 id="portal-heading">Are you?</h2></div>
+      <div class="portal-grid">
+        <article class="portal-card"><div class="portal-content"><div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 20-10 20 10-20 10L4 17Z"/><path d="M12 22v11c7 6 17 6 24 0V22"/><path d="M42 18v13"/></svg></div><div><h3>Student</h3><p>Submit, support and track complaints.</p></div></div><a class="btn" href="student-signin.html">Student Login <span aria-hidden="true">→</span></a><a href="student-register.html" style="text-align:center;margin-top:10px;font-size:13px;font-weight:650;color:#064dcc;text-decoration:underline">Create student account</a></article>
+        <article class="portal-card"><div class="portal-content"><div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="35" rx="4"/><path d="M19 8V5h10v6H19zM17 20h14M17 27h14M17 34h10"/></svg></div><div><h3>Admin</h3><p>Manage and resolve assigned complaints.</p></div></div><a class="btn" href="admin-signin.html">Admin Login <span aria-hidden="true">→</span></a></article>
+        <article class="portal-card"><div class="portal-content"><div class="portal-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m24 4 17 7v12c0 10-7 17-17 22C14 40 7 33 7 23V11l17-7Z"/><path d="m16 24 5 5 11-12"/></svg></div><div><h3>Main Admin</h3><p>Manage students, administrators and complaint categories.</p></div></div><a class="btn" href="management-signin.html">Main Admin Login <span aria-hidden="true">→</span></a></article>
+      </div>
+    </section>
+
+    <section class="info-section" id="about" aria-labelledby="about-title"><div class="info-card"><h2 id="about-title">About CampusCare</h2><p>CampusCare is a campus complaint management portal. It helps students report concerns, follow updates and support shared issues, while administrators review and manage complaints. This introduction can be replaced with your final project description.</p></div></section>
+    <section class="info-section" id="support" aria-labelledby="support-title"><div class="info-card support-card"><h2 id="support-title">Support</h2><p>Need help using CampusCare? Students can contact their institution’s support team for assistance with registration, complaint submission or account access. Add your official support email and contact details here when they are ready.</p></div></section>
+  </main>
+
+  <footer class="footer"><div class="footer-inner"><div class="footer-brand">CampusCare</div><div class="footer-meta"><span class="copyright">© 2026 CampusCare. All rights reserved.</span><span class="developers">Developed by Alok, Chethan, Adithya &amp; Karthik</span></div></div></footer>
+</body>
+</html>

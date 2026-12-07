@@ -1,0 +1,36 @@
+to clear database 
+
+################here it is used in last of backend file before 
+------if __name__ == '__main__':
+    app.run(debug=True, port=5000)
+
+###############ADD
+
+-# TEMPORARY: Clear all complaints for testing
+@app.route('/api/reset-complaints', methods=['POST'])
+def reset_complaints():
+    try:
+        Complaint.query.delete()
+        db.session.commit()
+
+        return jsonify({
+            'success': True,
+            'message': 'All complaints cleared successfully!'
+        })
+
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({
+            'success': False,
+            'message': str(e)
+        }), 500
+
+################### than run python later open bash and add
+
+        --curl -X POST http://localhost:5000/api/reset-complaints
+
+ ################### output should show:
+       {
+  "success": true,
+  "message": "All complaints cleared successfully!"
+}

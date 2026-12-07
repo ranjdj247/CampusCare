@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CampusCare | Support & Duplicate Agreement</title>
+  <style>  
+    :root {
+      --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --danger-color: #dc2626;
+      --danger-light: #fef2f2;
+      --success-color: #16a34a;
+      --success-light: #f0fdf4;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 3rem 1.5rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .form-table tr {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .form-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .form-table th {
+      text-align: left;
+      padding: 1rem 1rem 1rem 0;
+      width: 30%;
+      vertical-align: top;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--text-main);
+    }
+
+    .form-table td {
+      padding: 1rem 0;
+      vertical-align: top;
+      width: 70%;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-family: inherit;
+      box-sizing: border-box;
+      background-color: #fff;
+      color: var(--text-main);
+      min-height: 120px;
+      resize: vertical;
+      transition: var(--transition);
+    }
+
+    textarea:hover {
+      border-color: #cbd5e1;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .error {
+      color: var(--danger-color);
+      font-size: 0.8125rem;
+      margin-top: 0.375rem;
+      font-weight: 500;
+    }
+
+    .success {
+      color: var(--success-color);
+      font-size: 0.9375rem;
+      margin-top: 1rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      background-color: var(--success-light);
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.875rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--card-bg);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background-color: var(--bg-color);
+      border-color: #cbd5e1;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      box-shadow: none;
+      border-color: transparent;
+    }
+    .btn-ghost:hover {
+      color: var(--text-main);
+      background-color: var(--bg-color);
+    }
+
+    @media (max-width: 768px) {
+      .form-card {
+        padding: 1.5rem;
+      }
+      .form-table th, .form-table td {
+        display: block;
+        width: 100%;
+        padding: 0.375rem 0;
+      }
+      .form-table th {
+        padding-top: 0.75rem;
+      }
+      .form-table tr {
+        display: block;
+        padding-bottom: 0.75rem;
+      }
+    }
+  </style>
+<style>
+:root {
+  --primary: #0759ee;
+  --bg: #f5f8fc;
+  --text: #101828;
+  --muted: #536581;
+  --text-muted: #536581;
+  --border: #d8e3f1;
+  --radius: 16px;
+}
+body {
+  color: #101828;
+  background: linear-gradient(155deg, #edf4ff, #f5f8fc 38rem);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, .brand-name { color: #101828; letter-spacing: -.035em; }
+h1 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.15; }
+h2 { line-height: 1.3; }
+.heading, .dashboard-header, .wrap > .header {
+  background: linear-gradient(110deg, #fff 30%, #e0edff);
+  border: 1px solid #d4e3f6;
+  border-left: 4px solid #0759ee;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  margin-bottom: 22px;
+}
+.sidebar, .side-nav { background: #fff; color: #101828; border-color: #d8e3f1; }
+.sidebar .brand, .brand-title { color: #0649b8; letter-spacing: -.035em; }
+.nav-btn { border-radius: 10px; }
+.nav-btn.active, .nav-btn[aria-current="page"] { color: white; background: #0759ee; border-color: #0759ee; }
+.card, .form-card, .stat, .complaint-card, .empty-state {
+  border: 1px solid #d8e3f1;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(23, 63, 117, .06);
+}
+.stat strong { color: #0649b8; font-variant-numeric: tabular-nums; }
+.btn { border-radius: 9px; font-weight: 650; }
+.btn-primary, .btn.primary { background: #0759ee; color: white; }
+.btn-primary:hover, .btn.primary:hover { background: #0649bd; }
+input, select, textarea { accent-color: #0759ee; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-radius: 9px; border-color: #bdcde0;
+}
+:focus-visible { outline: 3px solid #0759ee; outline-offset: 3px; }
+.cover, .banner {
+  background-color: #124da9;
+  background-image: repeating-linear-gradient(90deg, transparent 0 47px, #ffffff19 47px 48px),
+                    repeating-linear-gradient(0deg, transparent 0 31px, #ffffff19 31px 32px),
+                    linear-gradient(110deg, #133d7f, #0759ee 65%, #79bafb);
+}
+.field { background: #f7faff; border-color: #dbe6f3; }
+.dashboard-footer { background: #132640; color: white; }
+.dashboard-footer p { color: inherit; }
+@media (max-width: 640px) {
+  .heading, .dashboard-header, .wrap > .header { padding: 16px; }
+  .dashboard-header, .wrap > .header, .table-header, .directory-head { flex-wrap: wrap; }
+  .filter-controls { flex-wrap: wrap; }
+  .filter-controls > * { max-width: 100%; }
+}
+
+.form-card { padding: clamp(20px, 5vw, 44px); border-top: 5px solid #0759ee; }
+.form-card h1::before {
+  content: "CampusCare"; display: block; font-size: 1rem;
+  color: #0759ee; letter-spacing: -.025em; margin-bottom: 1.25rem;
+}
+.form-card .lead { color: #536581; max-width: 60ch; line-height: 1.6; }
+.form-table th { color: #213857; }
+.row-actions { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="form-card" aria-labelledby="support-heading">
+      <h1 id="support-heading">Support & Duplicate Agreement</h1>
+      <p class="lead">Add your support note to align with the existing active complaint under this category.</p>
+
+      <form id="supportForm" novalidate>
+        <table class="form-table" role="presentation">
+          <tr>
+            <th scope="row"><label for="support-comment">Comment <span aria-hidden="true">*</span></label></th>
+            <td>
+              <textarea id="support-comment" name="supportComment" placeholder="Describe why you support or need attention on this issue" required></textarea>
+              <div id="err-support-comment" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr>
+            <th></th>
+            <td>
+              <div class="row-actions">
+                <button type="submit" class="btn btn-primary">Send to Support</button>
+                <button type="reset" class="btn btn-ghost">Reset</button>
+                <a class="btn btn-outline" href="student-dashboard.html">Back</a>
+              </div>
+              <div id="support-success" class="success" hidden role="status" aria-live="polite"></div>
+            </td>
+          </tr>
+        </table>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const category = urlParams.get('category');
+      const complaintId = urlParams.get('id');
+      
+      const supportForm = document.getElementById('supportForm');
+      const supportSuccess = document.getElementById('support-success');
+      const errComment = document.getElementById('err-support-comment');
+      const submitButton = supportForm.querySelector('button[type="submit"]');
+      let submitted = false;
+
+      supportForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitted || submitButton.disabled) return;
+        supportSuccess.hidden = true;
+        errComment.hidden = true;
+        errComment.textContent = '';
+
+        const commentVal = document.getElementById('support-comment').value.trim();
+        if (!commentVal) {
+          errComment.textContent = 'Please provide a comment.';
+          errComment.hidden = false;
+          return;
+        }
+
+        if (!complaintId) {
+          supportSuccess.style.color = 'var(--danger-color)';
+          supportSuccess.style.backgroundColor = 'var(--danger-light)';
+          supportSuccess.style.borderColor = '#fecaca';
+          supportSuccess.textContent = 'Please select a specific complaint from the Campus Feed or Add Complaint page.';
+          supportSuccess.hidden = false;
+          return;
+        }
+
+        const studentEmail = localStorage.getItem('loggedInStudentEmail') || '';
+        const studentToken = sessionStorage.getItem('campuscareStudentToken');
+        if (!studentEmail || !studentToken) {
+          supportSuccess.style.color = 'var(--danger-color)';
+          supportSuccess.style.backgroundColor = 'var(--danger-light)';
+          supportSuccess.style.borderColor = '#fecaca';
+          supportSuccess.textContent = 'Session not found. Please sign in again as a student.';
+          supportSuccess.hidden = false;
+          return;
+        }
+
+        submitButton.disabled = true;
+        try {
+          const response = await fetch('http://localhost:5000/api/support-complaint', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + studentToken },
+            body: JSON.stringify({
+              email: studentEmail,
+              category: category,
+              complaintId: complaintId,
+              comment: commentVal
+            })
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            supportSuccess.style.color = 'var(--success-color)';
+            supportSuccess.style.backgroundColor = 'var(--success-light)';
+            supportSuccess.style.borderColor = '#bbf7d0';
+            supportSuccess.textContent = result.message || 'Support successfully recorded and stored in the database!';
+            supportSuccess.hidden = false;
+            submitted = true;
+            submitButton.textContent = 'Support recorded';
+            supportForm.reset();
+          } else {
+            supportSuccess.style.color = 'var(--danger-color)';
+            supportSuccess.style.backgroundColor = 'var(--danger-light)';
+            supportSuccess.style.borderColor = '#fecaca';
+            supportSuccess.textContent = result.message || 'Failed to submit support note.';
+            if (response.status === 409 || response.status === 403) submitted = true;
+            supportSuccess.hidden = false;
+          }
+        } catch (err) {
+          console.error('Network error:', err);
+          supportSuccess.style.color = 'var(--danger-color)';
+          supportSuccess.style.backgroundColor = 'var(--danger-light)';
+          supportSuccess.style.borderColor = '#fecaca';
+          supportSuccess.textContent = 'Network error: Could not connect to backend server.';
+          supportSuccess.hidden = false;
+        } finally {
+          submitButton.disabled = submitted;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCare | My Profile</title>
+  <style>
+    :root{--blue:#2563eb;--bg:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--radius:10px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}[hidden]{display:none!important}
+    header{display:flex;align-items:center;gap:14px;background:white;border-bottom:1px solid var(--border);padding:16px 40px;position:sticky;top:0;z-index:2}.logo{width:48px;height:48px;object-fit:contain}.brand{font-size:21px;font-weight:750;letter-spacing:-.02em}.subtitle{color:var(--muted);font-size:13px}.layout{display:flex;min-height:calc(100vh - 81px)}aside{width:280px;flex-shrink:0;background:white;border-right:1px solid var(--border);padding:26px 20px}nav{display:flex;flex-direction:column;gap:10px}.nav-btn{display:block;background:white;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:13px 16px;font-size:15px;font-weight:600;text-align:left}.nav-btn:hover{background:#f1f5f9}.active{background:#eff6ff;color:var(--blue);border-color:#bfdbfe}.logout{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+    main{flex:1;min-width:0;padding:40px}.wrap{max-width:920px;margin:0 auto}.heading{margin-bottom:24px}h1{margin:0 0 7px;font-size:30px;letter-spacing:-.03em}h2{margin:0;font-size:20px}p{margin:0;line-height:1.6}.muted{color:var(--muted)}.card{border:1px solid var(--border);border-radius:var(--radius);background:white;box-shadow:0 2px 5px #00000006;overflow:hidden}.cover{height:110px;background:linear-gradient(120deg,#1d4ed8,#60a5fa)}.profile-top{display:flex;align-items:flex-end;gap:20px;padding:0 28px 24px;position:relative}.avatar{width:128px;height:128px;border:5px solid white;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:42px;font-weight:750;display:grid;place-items:center;overflow:hidden;flex-shrink:0;margin-top:-55px;box-shadow:0 2px 8px #1e40af22}.avatar img{width:100%;height:100%;object-fit:cover}.identity{flex:1;min-width:0;padding-top:12px}.identity h2{font-size:25px;overflow-wrap:anywhere}.tag{display:inline-flex;font-size:12px;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:50px;padding:5px 10px;font-weight:700;white-space:nowrap}.details{padding:24px 28px 28px;border-top:1px solid var(--border)}.section-title{margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{padding:16px;border:1px solid var(--border);border-radius:8px;background:#f8fafc;min-width:0}.label{display:block;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}.value{font-size:15px;font-weight:650;overflow-wrap:anywhere}.lock{font-size:11px;color:var(--muted);display:inline-block;margin-left:5px;font-weight:500;letter-spacing:0;text-transform:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{padding:11px 17px;border:1px solid transparent;border-radius:6px;font-weight:650;font-size:14px;background:var(--blue);color:white}.btn:hover{background:#1d4ed8}.outline{background:white;color:var(--text);border-color:var(--border)}.outline:hover{background:#f8fafc}.edit-card{margin-top:20px;padding:26px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}label{display:block;font-size:14px;font-weight:600}input,select{display:block;width:100%;padding:11px 12px;margin-top:7px;border:1px solid #cbd5e1;border-radius:6px;background:white;color:var(--text)}input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}.upload-box{padding:16px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc;grid-column:1/-1}.hint{font-weight:400;color:var(--muted);font-size:13px}.preview{margin:14px 0 0;width:90px;height:90px;object-fit:cover;border-radius:50%;border:1px solid var(--border)}.message{padding:12px 16px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;margin-bottom:16px;overflow-wrap:anywhere}.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}.success{background:#f0fdf4;border-color:#bbf7d0;color:#166534}.info{margin-top:18px;padding:14px 16px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px;font-size:13px;color:#1e40af}
+    @media(max-width:800px){header{padding:12px 18px}.layout{display:block}aside{width:100%;padding:14px;border-right:0;border-bottom:1px solid var(--border)}nav{flex-direction:row;flex-wrap:wrap}.nav-btn{padding:9px 12px;font-size:13px}main{padding:22px 16px}.profile-top{padding:0 18px 18px;gap:12px;flex-wrap:wrap}.avatar{width:100px;height:100px;font-size:32px}.identity h2{font-size:20px}.details,.edit-card{padding:18px}.grid,.form-grid{grid-template-columns:1fr}.heading h1{font-size:26px}.tag{align-self:flex-start;margin-top:4px}}
+  
+:root { --blue:#0759ee; --primary:#0759ee; --bg:#f5f8fc; --text:#101828; --muted:#536581; --border:#e0e8f2; --radius:16px; }
+.symbols { position:absolute; width:0; height:0; overflow:hidden; }
+.icon { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.portal-header { height:70px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--border); }
+.wordmark { display:flex; align-items:center; gap:9px; font-size:25px; font-weight:500; letter-spacing:-.8px; }
+.wordmark b { color:var(--blue); font-weight:600; }
+.wordmark .icon { width:35px; height:35px; }
+.portal-header .brand, .portal-header .subtitle { margin:0; padding:0; font-size:13px; color:var(--muted); font-weight:600; }
+.layout { display:grid; grid-template-columns:225px minmax(0,1fr); min-height:calc(100vh - 70px); }
+aside, .sidebar { width:auto; padding:28px 14px; background:white; border-right:1px solid var(--border); }
+aside nav, .sidebar .nav { position:sticky; top:98px; display:grid; gap:9px; }
+.nav-btn { display:flex; align-items:center; gap:12px; padding:14px 12px; border:0; border-radius:10px; font-size:14px; font-weight:600; background:transparent; color:var(--text); text-align:left; }
+.nav-btn.active { background:linear-gradient(135deg,#0871ff,#0754e8); color:white; box-shadow:0 4px 10px #0759ee22; }
+.nav-btn:not(.active):hover { background:#edf4ff; }
+.nav-btn.logout, .nav-btn.danger { margin-top:12px; border-top:1px solid var(--border); }
+nav:not(:has(#staff-dashboard:not([hidden]))) .staff-only { display:none; }
+main { min-width:0; padding:28px; }
+.wrap { max-width:1150px; margin:auto; }
+.heading { margin-bottom:22px; }
+h1 { font-size:32px; font-weight:720; letter-spacing:-1px; }
+.heading p { color:var(--muted); font-size:14px; }
+.card { border-radius:18px; border:1px solid #dce5f1; box-shadow:0 5px 20px #2448790b; }
+#profile > article { display:grid; grid-template-columns:minmax(220px, 30%) minmax(0,1fr); }
+.cover,.banner { grid-column:1/-1; height:145px; position:relative; background:radial-gradient(circle at 85% 25%,#72b6ff66,transparent 38%),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff15 47px 48px),repeating-linear-gradient(0deg,transparent 0 31px,#ffffff15 31px 32px),linear-gradient(110deg,#0748bd,#087bff); }
+.profile-top { display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:flex-start; padding:0 18px 24px; gap:12px; min-width:0; }
+.avatar { width:132px; height:132px; margin-top:-64px; position:relative; border:6px solid white; box-shadow:0 4px 15px #123a7522; background:#e7f1ff; color:#0759ee; }
+.identity { flex:0 1 auto; padding-top:0; max-width:100%; }
+.identity h2 { font-size:23px; font-weight:700; letter-spacing:-.6px; }
+.identity p { overflow-wrap:anywhere; font-size:13px; }
+.tag,.role { font-weight:650; white-space:normal; }
+.details { padding:24px 26px; border-top:0; border-left:1px solid var(--border); }
+.details h2 { margin:0 0 18px; font-size:20px; letter-spacing:-.35px; }
+.grid { gap:0; margin:0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.field { padding:15px 14px 15px 0; border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; }
+.label { color:var(--muted); font-size:12px; letter-spacing:0; text-transform:none; font-weight:550; }
+.lock { padding:2px 5px; background:#eef3fa; border-radius:4px; font-size:10px; }
+.value { color:#101828; font-weight:600; font-size:15px; }
+.actions { gap:9px; }
+.btn { background:#0759ee; border-radius:9px; font-weight:600; padding:10px 15px; }
+.btn:hover { background:#0649bd; }
+.btn.outline { background:white; color:#0759ee; border-color:#c8d9f3; }
+.btn.outline:hover { background:#edf4ff; }
+.edit-card,.edit { margin-top:20px; padding:24px; }
+.edit-card h2,.edit h2 { margin-bottom:5px; }
+.upload-box,.photo-box { padding:18px; border:1px dashed #b5ceee; background:#f5f9ff; border-radius:12px; }
+input { border-radius:9px; }
+input[type=file]::file-selector-button { border:0; padding:8px 12px; background:#e6efff; color:#0759ee; border-radius:6px; font-weight:600; cursor:pointer; margin-right:12px; }
+a:focus-visible,button:focus-visible { outline:3px solid #91bbff; outline-offset:3px; }
+@media(max-width:900px) {
+  .layout { grid-template-columns:1fr; }
+  aside,.sidebar { width:100%; padding:8px 12px; border-bottom:1px solid var(--border); }
+  aside nav,.sidebar .nav { display:flex; flex-wrap:wrap; gap:4px; position:static; }
+  .nav-btn { padding:10px; font-size:13px; }
+  .nav-btn.logout,.nav-btn.danger { margin:0; border:0; }
+  main { padding:18px; }
+}
+@media(max-width:640px) {
+  .portal-header { padding:0 16px; }
+  .wordmark { font-size:22px; }
+  #profile > article { grid-template-columns:1fr; }
+  .details { border-left:0; border-top:1px solid var(--border); padding:18px; }
+  .grid { grid-template-columns:1fr; }
+  .profile-top { padding-bottom:18px; }
+  .cover,.banner { height:115px; }
+}
+</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z" fill="#0759ee" stroke="none"/><path d="m7 12 3 3 6-6" stroke="white" stroke-width="2.2"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol><symbol id="list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/></symbol><symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></symbol><symbol id="profile-icon-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-4-4 4 4-4 4"/></symbol><symbol id="refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M4 12l1 6a8 8 0 0 0 14-2"/></symbol><symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="add" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M13 3v5h5M13 3l5 5v4M15 17h6m-3-3v6"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol></defs></svg><header class="portal-header"><a class="wordmark" href="student-dashboard.html"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span>Campus<b>Care</b></span></a><div class="subtitle">Student Portal</div></header>
+  <div class="layout">
+    <aside><nav aria-label="Student navigation"><a class="nav-btn" href="student-dashboard.html"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>Dashboard</a><a class="nav-btn" href="my-complaints.html"><svg class="icon" aria-hidden="true"><use href="#list"/></svg>My Complaints</a><a class="nav-btn active" href="my-profile.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>My Profile</a><a class="nav-btn" href="student-dashboard.html#help"><svg class="icon" aria-hidden="true"><use href="#help-icon"/></svg>Help</a><button class="nav-btn logout" id="logout"><svg class="icon" aria-hidden="true"><use href="#profile-icon-logout"/></svg>Logout</button></nav></aside>
+    <main><div class="wrap">
+      <div class="heading"><h1>My Profile</h1><p class="muted">View and manage your student account details.</p></div>
+      <div id="message" class="message" role="status" aria-live="polite">Loading your profile…</div>
+      <section id="profile" hidden>
+        <article class="card">
+          <div class="cover"></div>
+          <div class="profile-top"><div class="avatar"><span id="initials">ST</span><img id="photo" alt="Student profile photo" hidden></div><div class="identity"><h2 id="name">Student</h2><p id="usn" class="muted"></p></div><span class="tag">✓ Verified student</span></div>
+          <div class="details"><h2 class="section-title">Student information</h2>
+            <div class="grid">
+              <div class="field"><span class="label">Full name <span class="lock">Permanent</span></span><div class="value" id="full-name"></div></div>
+              <div class="field"><span class="label">USN <span class="lock">Permanent</span></span><div class="value" id="official-usn"></div></div>
+              <div class="field"><span class="label">Branch <span class="lock">Read-only</span></span><div class="value" id="display-branch"></div></div>
+              <div class="field"><span class="label">Semester <span class="lock">Read-only</span></span><div class="value" id="display-sem"></div></div>
+              <div class="field"><span class="label">Gmail <span class="lock">Read-only</span></span><div class="value" id="display-email"></div></div>
+              <div class="field"><span class="label">Admission year</span><div class="value" id="display-year"></div></div>
+            </div>
+            <div class="actions"><button id="edit-btn" class="btn" type="button" aria-expanded="false" aria-controls="edit-panel">Upload / Change Photo</button><a class="btn outline" href="student-dashboard.html">Back to Dashboard</a></div>
+            <p class="info">Name, USN, branch and semester come from official college records. Contact the administration for corrections. Only your profile photo can be changed here.</p>
+          </div>
+        </article>
+        <section class="card edit-card" id="edit-panel" hidden>
+          <h2>Profile photo</h2><p class="muted">Upload or remove your profile photo.</p>
+          <form id="edit-form">
+            <div class="form-grid">
+              <div class="upload-box"><label>Profile photo<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label><p class="hint">Choose a JPEG, PNG or WebP image from your device (maximum 2 MB).</p><img id="preview" class="preview" alt="Photo preview" hidden><div class="actions"><button class="btn outline" id="remove-photo" type="button">Remove photo</button></div></div>
+            </div>
+            <div class="actions"><button class="btn" id="save" type="submit">Save Photo</button><button class="btn outline" id="cancel" type="button">Cancel</button></div>
+          </form>
+        </section>
+      </section>
+    </div></main>
+  </div>
+  <script>
+    'use strict';
+    const API='http://localhost:5000/api/student-profile';
+    const $=id=>document.getElementById(id);
+    let student=null, photoChange=undefined;
+    const token=sessionStorage.getItem('campuscareStudentToken');
+    function message(text,type=''){const node=$('message');node.textContent=text;node.className='message '+type;node.hidden=false;}
+    function clearSession(){sessionStorage.removeItem('campuscareStudentToken');for(const key of ['loggedInStudentEmail','studentName','studentUsn','studentBranch','studentSem'])localStorage.removeItem(key);}
+    function signIn(){clearSession();window.location.replace('student-signin.html');}
+    async function request(method='GET',body){
+      const response=await fetch(API,{method,headers:{'Authorization':'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+      const result=await response.json();
+      if(response.status===401||response.status===403){signIn();throw new Error(result.message||'Please sign in again.');}
+      if(!response.ok||!result.success)throw new Error(result.message||'Unable to update your profile.');
+      return result;
+    }
+    function imageSource(image,src){image.hidden=!src;if(src)image.src=src;else image.removeAttribute('src');}
+    function render(data){
+      student=data; $('name').textContent=data.name;$('full-name').textContent=data.name;$('usn').textContent=data.usn;$('official-usn').textContent=data.usn;
+      $('display-branch').textContent=data.branch;$('display-sem').textContent='Semester '+data.semester;$('display-email').textContent=data.email;$('display-year').textContent=data.admissionYear||'Not available';
+      $('initials').textContent=data.name.trim().split(/\s+/).slice(0,2).map(word=>word[0].toUpperCase()).join('')||'ST';
+      $('initials').hidden=Boolean(data.profilePhoto);imageSource($('photo'),data.profilePhoto);
+      localStorage.setItem('studentName',data.name);localStorage.setItem('studentUsn',data.usn);localStorage.setItem('studentBranch',data.branch);localStorage.setItem('studentSem',data.semester);localStorage.setItem('loggedInStudentEmail',data.email);
+      $('profile').hidden=false;
+    }
+    function closeEdit(){photoChange=undefined;$('edit-panel').hidden=true;$('edit-btn').setAttribute('aria-expanded','false');$('file').value='';}
+    $('edit-btn').addEventListener('click',()=>{if(!$('edit-panel').hidden){closeEdit();return;}photoChange=undefined;imageSource($('preview'),student.profilePhoto);$('edit-panel').hidden=false;$('edit-btn').setAttribute('aria-expanded','true');$('edit-panel').scrollIntoView({behavior:'smooth',block:'nearest'});});
+    $('cancel').addEventListener('click',closeEdit);
+    $('file').addEventListener('change',async()=>{const file=$('file').files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2*1024*1024){message('Choose a supported image up to 2 MB.','error');$('file').value='';return;}const reader=new FileReader();$('save').disabled=true;reader.onload=()=>{photoChange=reader.result;imageSource($('preview'),photoChange);$('save').disabled=false;$('message').hidden=true;};reader.onerror=()=>{$('save').disabled=false;message('Unable to read this image.','error');};reader.readAsDataURL(file);});
+    $('remove-photo').addEventListener('click',()=>{photoChange=null;$('file').value='';imageSource($('preview'),null);});
+    $('edit-form').addEventListener('submit',async e=>{e.preventDefault();if(photoChange===undefined){message('Choose a new photo or select Remove photo.','error');return;} $('save').disabled=true;try{const result=await request('PATCH',{profilePhoto:photoChange});render(result.student);closeEdit();message(result.message,'success');}catch(error){message(error.message||'Cannot connect to the server.','error');}finally{$('save').disabled=false;}});
+    $('logout').addEventListener('click',()=>{if(confirm('Are you sure you want to sign out?'))signIn();});
+    if(!token){signIn();}else{request().then(result=>{render(result.student);$('message').hidden=true;}).catch(error=>message(error.message||'Cannot connect to the server.','error'));}
+  </script>
+</body>
+</html>

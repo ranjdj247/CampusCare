@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusCare | New Complaint</title>
+  <style>
+    :root {
+      --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --danger-color: #dc2626;
+      --danger-light: #fef2f2;
+      --success-color: #16a34a;
+      --success-light: #f0fdf4;
+      --warning-bg: #fffbeb;
+      --warning-border: #fef3c7;
+      --warning-text: #b45309;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 3rem 1.5rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .form-table tr {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .form-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .form-table th {
+      text-align: left;
+      padding: 1rem 1rem 1rem 0;
+      width: 32%;
+      vertical-align: top;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--text-main);
+    }
+
+    .form-table td {
+      padding: 1rem 0;
+      vertical-align: top;
+      width: 68%;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-family: inherit;
+      box-sizing: border-box;
+      background-color: #fff;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: #cbd5e1;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .error {
+      color: var(--danger-color);
+      font-size: 0.8125rem;
+      margin-top: 0.375rem;
+      font-weight: 500;
+    }
+
+    .success {
+      color: var(--success-color);
+      font-size: 0.9375rem;
+      margin-top: 1rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      background-color: var(--success-light);
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+    }
+
+    .note {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.875rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--card-bg);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background-color: var(--bg-color);
+      border-color: #cbd5e1;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      box-shadow: none;
+      border-color: transparent;
+    }
+    .btn-ghost:hover {
+      color: var(--text-main);
+      background-color: var(--bg-color);
+    }
+
+    .otp-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .small {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 0.375rem;
+      font-weight: 500;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .form-card {
+        padding: 1.5rem;
+      }
+      .form-table th, .form-table td {
+        display: block;
+        width: 100%;
+        padding: 0.375rem 0;
+      }
+      .form-table th {
+        padding-top: 0.75rem;
+      }
+      .form-table tr {
+        display: block;
+        padding-bottom: 0.75rem;
+      }
+    }
+  </style>
+<style>
+:root {
+  --primary: #0759ee;
+  --bg: #f5f8fc;
+  --text: #101828;
+  --muted: #536581;
+  --text-muted: #536581;
+  --border: #d8e3f1;
+  --radius: 16px;
+}
+body {
+  color: #101828;
+  background: linear-gradient(155deg, #edf4ff, #f5f8fc 38rem);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, .brand-name { color: #101828; letter-spacing: -.035em; }
+h1 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.15; }
+h2 { line-height: 1.3; }
+.heading, .dashboard-header, .wrap > .header {
+  background: linear-gradient(110deg, #fff 30%, #e0edff);
+  border: 1px solid #d4e3f6;
+  border-left: 4px solid #0759ee;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  margin-bottom: 22px;
+}
+.sidebar, .side-nav { background: #fff; color: #101828; border-color: #d8e3f1; }
+.sidebar .brand, .brand-title { color: #0649b8; letter-spacing: -.035em; }
+.nav-btn { border-radius: 10px; }
+.nav-btn.active, .nav-btn[aria-current="page"] { color: white; background: #0759ee; border-color: #0759ee; }
+.card, .form-card, .stat, .complaint-card, .empty-state {
+  border: 1px solid #d8e3f1;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(23, 63, 117, .06);
+}
+.stat strong { color: #0649b8; font-variant-numeric: tabular-nums; }
+.btn { border-radius: 9px; font-weight: 650; }
+.btn-primary, .btn.primary { background: #0759ee; color: white; }
+.btn-primary:hover, .btn.primary:hover { background: #0649bd; }
+input, select, textarea { accent-color: #0759ee; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-radius: 9px; border-color: #bdcde0;
+}
+:focus-visible { outline: 3px solid #0759ee; outline-offset: 3px; }
+.cover, .banner {
+  background-color: #124da9;
+  background-image: repeating-linear-gradient(90deg, transparent 0 47px, #ffffff19 47px 48px),
+                    repeating-linear-gradient(0deg, transparent 0 31px, #ffffff19 31px 32px),
+                    linear-gradient(110deg, #133d7f, #0759ee 65%, #79bafb);
+}
+.field { background: #f7faff; border-color: #dbe6f3; }
+.dashboard-footer { background: #132640; color: white; }
+.dashboard-footer p { color: inherit; }
+@media (max-width: 640px) {
+  .heading, .dashboard-header, .wrap > .header { padding: 16px; }
+  .dashboard-header, .wrap > .header, .table-header, .directory-head { flex-wrap: wrap; }
+  .filter-controls { flex-wrap: wrap; }
+  .filter-controls > * { max-width: 100%; }
+}
+
+.form-card { padding: clamp(20px, 5vw, 44px); border-top: 5px solid #0759ee; }
+.form-card h1::before {
+  content: "CampusCare"; display: block; font-size: 1rem;
+  color: #0759ee; letter-spacing: -.025em; margin-bottom: 1.25rem;
+}
+.form-card .lead { color: #536581; max-width: 60ch; line-height: 1.6; }
+.form-table th { color: #213857; }
+.row-actions { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="form-card" aria-labelledby="heading">
+      <h1 id="heading">New Complaint</h1>
+      <p class="lead">Provide accurate institutional details. Required fields must be completed before submission.</p>
+
+      <form id="complaintForm" novalidate>
+        <table class="form-table" role="presentation">
+          <caption class="sr-only">Complaint submission form</caption>
+
+          <!-- Category -->
+          <tr>
+            <th scope="row"><label for="category">Category <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="category" name="category" required disabled>
+                <option value="">Loading categories…</option>
+              </select>
+              <div id="err-category" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Classroom Issues -->
+          <tr id="classroom-issue-row" hidden>
+            <th scope="row"><label for="classroom-issue">Issue <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="classroom-issue" name="classroomIssue" required>
+                <option value="">Select issue</option>
+                <option value="Fan">Fan</option>
+                <option value="Bulb">Bulb</option>
+                <option value="Projector">Projector</option>
+                <option value="Bench">Bench</option>
+                <option value="Board">Board</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="err-classroom-issue" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="classroom-no-row" hidden>
+            <th scope="row"><label for="classroom-no">Classroom Number <span aria-hidden="true">*</span></label></th>
+            <td>
+              <input id="classroom-no" name="classroomNo" type="text" placeholder="e.g., LH-101" required />
+              <div id="err-classroom-no" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Hostel Issues -->
+          <tr id="hostel-issue-row" hidden>
+            <th scope="row"><label for="hostel-issue">Issue <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="hostel-issue" name="hostelIssue" required>
+                <option value="">Select issue</option>
+                <option value="Warden">Warden</option>
+                <option value="Room">Room</option>
+                <option value="Food">Food</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="err-hostel-issue" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Hostel Sub-options: Warden -->
+          <tr id="hostel-building-row" hidden>
+            <th scope="row"><label for="hostel-building">Building Name <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="hostel-building" name="hostelBuilding" required>
+                <option value="">Select building</option>
+                <option value="Block A">Block A</option>
+                <option value="Block B">Block B</option>
+                <option value="Block C">Block C</option>
+                <option value="Block D">Block D</option>
+              </select>
+              <div id="err-hostel-building" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="warden-name-row" hidden>
+            <th scope="row"><label for="warden-name">Warden Name <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="warden-name" name="wardenName" required>
+                <option value="">Select warden</option>
+                <option value="Dr. Smith">Dr. Smith</option>
+                <option value="Prof. Johnson">Prof. Johnson</option>
+                <option value="Dr. Davis">Dr. Davis</option>
+                <option value="Prof. Wilson">Prof. Wilson</option>
+              </select>
+              <div id="err-warden-name" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Hostel Sub-options: Room -->
+          <tr id="room-building-row" hidden>
+            <th scope="row"><label for="room-building">Building Name <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="room-building" name="roomBuilding" required>
+                <option value="">Select building</option>
+                <option value="Block A">Block A</option>
+                <option value="Block B">Block B</option>
+                <option value="Block C">Block C</option>
+                <option value="Block D">Block D</option>
+              </select>
+              <div id="err-room-building" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="room-no-row" hidden>
+            <th scope="row"><label for="room-no">Room Number <span aria-hidden="true">*</span></label></th>
+            <td>
+              <input id="room-no" name="roomNo" type="text" placeholder="e.g., 204" required />
+              <div id="err-room-no" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Hostel Sub-options: Food -->
+          <tr id="food-issue-row" hidden>
+            <th scope="row"><label for="food-issue">Food Issue Type <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="food-issue" name="foodIssue" required>
+                <option value="">Select issue type</option>
+                <option value="Taste">Taste</option>
+                <option value="Raw Food">Raw Food</option>
+                <option value="Unhygienic">Unhygienic</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="err-food-issue" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Illegal Activities -->
+          <tr id="illegal-note-row" hidden>
+            <th scope="row">Important</th>
+            <td><div class="note" id="illegal-note">Filing a fake complaint is punishable, and the penalty is ₹5000.</div></td>
+          </tr>
+
+          <tr id="illegal-sub-row" hidden>
+            <th scope="row"><label for="illegal-sub">Sub-category <span aria-hidden="true">*</span></label></th>
+            <td>
+              <input id="illegal-sub" name="illegalSub" type="text" placeholder="Describe sub-category" required />
+              <div id="err-illegal-sub" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Safety and Security -->
+          <tr id="safety-note-row" hidden>
+            <th scope="row">Important</th>
+            <td><div class="note" id="safety-note">Filing a fake complaint is punishable, and the penalty is ₹3000.</div></td>
+          </tr>
+
+          <tr id="safety-issue-row" hidden>
+            <th scope="row"><label for="safety-issue">Issue <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="safety-issue" name="safetyIssue" required>
+                <option value="">Select issue</option>
+                <option value="Ragging">Ragging</option>
+                <option value="Physical Assault">Physical Assault</option>
+                <option value="Sexual Harassment">Sexual Harassment</option>
+                <option value="Theft">Theft</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="err-safety-issue" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="safety-sub-row" hidden>
+            <th scope="row"><label for="safety-sub">Sub-category <span aria-hidden="true">*</span></label></th>
+            <td>
+              <input id="safety-sub" name="safetySub" type="text" placeholder="Describe sub-category" required />
+              <div id="err-safety-sub" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Phone & OTP (Illegal & Safety) -->
+          <tr id="phone-row" hidden>
+            <th scope="row"><label for="phone">Phone Number <span aria-hidden="true">*</span></label></th>
+            <td>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="e.g., 9876543210" required />
+              <div id="err-phone" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="otp-row" hidden>
+            <th scope="row"><label for="otp">OTP <span aria-hidden="true">*</span></label></th>
+            <td>
+              <div class="otp-row">
+                <input id="otp" name="otp" type="text" inputmode="numeric" placeholder="Enter OTP" required />
+                <button type="button" id="send-otp" class="btn btn-outline">Send OTP</button>
+              </div>
+              <div id="err-otp" class="error" hidden></div>
+              <div id="otp-info" class="small" aria-live="polite"></div>
+            </td>
+          </tr>
+
+          <!-- Transport -->
+          <tr id="transport-issue-row" hidden>
+            <th scope="row"><label for="transport-issue">Issue <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="transport-issue" name="transportIssue" required>
+                <option value="">Select issue</option>
+                <option value="Driver">Driver</option>
+                <option value="Bus">Bus</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="err-transport-issue" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="driver-name-row" hidden>
+            <th scope="row"><label for="driver-name">Driver Name <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="driver-name" name="driverName" required>
+                <option value="">Select driver</option>
+                <option value="Ramesh Kumar">Ramesh Kumar</option>
+                <option value="Suresh Singh">Suresh Singh</option>
+                <option value="Anil Sharma">Anil Sharma</option>
+              </select>
+              <div id="err-driver-name" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <tr id="bus-no-row" hidden>
+            <th scope="row"><label for="bus-no">Bus Number <span aria-hidden="true">*</span></label></th>
+            <td>
+              <select id="bus-no" name="busNo" required>
+                <option value="">Select bus number</option>
+                <option value="Bus 01">Bus 01</option>
+                <option value="Bus 02">Bus 02</option>
+                <option value="Bus 03">Bus 03</option>
+              </select>
+              <div id="err-bus-no" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Comment (Optional) -->
+          <tr id="comment-row">
+            <!-- Custom requirement inputs are inserted immediately before this row. -->
+            <th scope="row"><label for="comment">Comment</label></th>
+            <td>
+              <textarea id="comment" name="comment" placeholder="Describe the issue in detail (optional)"></textarea>
+              <div id="err-comment" class="error" hidden></div>
+            </td>
+          </tr>
+
+          <!-- Submit / Actions -->
+          <tr>
+            <th></th>
+            <td>
+              <div class="row-actions">
+                <button type="submit" id="submitBtn" class="btn btn-primary">Submit Complaint</button>
+                <button type="reset" class="btn btn-ghost" id="resetBtn">Reset</button>
+                <a id="support-link" class="btn btn-outline" href="support-complaint.html" style="display:none">Go to Support</a>
+              </div>
+              <div id="form-success" class="success" hidden role="status" aria-live="polite"></div>
+            </td>
+          </tr>
+        </table>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const categorySelect = document.getElementById('category');
+      const categoryDefinitions = new Map();
+      const dynamicRows=[];
+      const commentRow=document.getElementById('comment-row');
+      function clearDynamicRows(){for(const row of dynamicRows)row.remove();dynamicRows.length=0;}
+      async function loadCategories(){
+        try{
+          const token=sessionStorage.getItem('campuscareStudentToken');
+          const res=await fetch('http://localhost:5000/api/complaint-categories',{headers:{Authorization:'Bearer '+token}});
+          const data=await res.json();
+          if(!res.ok||!data.success)throw Error(data.message||'Cannot load categories.');
+          categorySelect.replaceChildren(new Option('Select category',''));
+          categoryDefinitions.clear();
+          for(const category of data.categories){
+            categoryDefinitions.set(category.name,category);
+            categorySelect.add(new Option(category.name,category.name));
+          }
+          categorySelect.disabled=false;
+          if(!data.categories.length){categorySelect.replaceChildren(new Option('No categories available',''));categorySelect.disabled=true;}
+        }catch(error){
+          categorySelect.replaceChildren(new Option('Unable to load categories',''));
+          const message=document.getElementById('err-category');message.textContent=error.message||'Cannot load categories. Please sign in again.';message.hidden=false;
+        }
+      }
+      loadCategories();
+      function renderDynamic(category){
+        clearDynamicRows();
+        const definition=categoryDefinitions.get(category);
+        if(!definition||definition.builtin)return;
+        for(const [index,field] of definition.fields.entries()){
+          const row=document.createElement('tr');
+          const heading=document.createElement('th');heading.scope='row';
+          const cell=document.createElement('td');
+          const caption=document.createElement(field.type==='checkbox'?'span':'label');
+          caption.textContent=field.label+(field.required?' *':'');
+          caption.id='custom-label-'+index;
+          heading.append(caption);row.append(heading,cell);commentRow.before(row);dynamicRows.push(row);
+          if(field.type==='checkbox'){
+            const group=document.createElement('fieldset');group.style.cssText='border:1px solid #cbd5e1;border-radius:6px;padding:12px;margin:0;min-width:0';group.dataset.checkboxLabel=field.label;
+            group.setAttribute('aria-labelledby',caption.id);
+            for(const option of (field.options.length?field.options:['Yes'])){
+              const choice=document.createElement('label');choice.style.cssText='display:block;margin:6px 0';
+              const cb=document.createElement('input');cb.type='checkbox';cb.value=option;cb.style.cssText='width:auto;display:inline;margin-right:8px';choice.append(cb,document.createTextNode(option));group.append(choice);
+            }
+            cell.append(group);continue;
+          }
+          const input=document.createElement(field.type==='textarea'?'textarea':field.type==='select'?'select':'input');
+          if(input.tagName==='INPUT')input.type=field.type;
+          if(field.type==='number')input.step='any';
+          if(field.type==='select'){input.add(new Option('Select an option',''));for(const option of field.options)input.add(new Option(option,option));}
+          input.required=field.required;input.dataset.customLabel=field.label;input.id='custom-field-'+index;caption.htmlFor=input.id;
+          cell.append(input);
+        }
+      }
+      const complaintForm = document.getElementById('complaintForm');
+      const formSuccess = document.getElementById('form-success');
+      const supportLink = document.getElementById('support-link');
+
+      // Sub-rows
+      const classroomIssueRow = document.getElementById('classroom-issue-row');
+      const classroomNoRow = document.getElementById('classroom-no-row');
+      const hostelIssueRow = document.getElementById('hostel-issue-row');
+      const hostelBuildingRow = document.getElementById('hostel-building-row');
+      const wardenNameRow = document.getElementById('warden-name-row');
+      const roomBuildingRow = document.getElementById('room-building-row');
+      const roomNoRow = document.getElementById('room-no-row');
+      const foodIssueRow = document.getElementById('food-issue-row');
+      const illegalNoteRow = document.getElementById('illegal-note-row');
+      const illegalSubRow = document.getElementById('illegal-sub-row');
+      const safetyNoteRow = document.getElementById('safety-note-row');
+      const safetyIssueRow = document.getElementById('safety-issue-row');
+      const safetySubRow = document.getElementById('safety-sub-row');
+      const phoneRow = document.getElementById('phone-row');
+      const otpRow = document.getElementById('otp-row');
+      const transportIssueRow = document.getElementById('transport-issue-row');
+      const driverNameRow = document.getElementById('driver-name-row');
+      const busNoRow = document.getElementById('bus-no-row');
+
+      const hostelIssue = document.getElementById('hostel-issue');
+      const transportIssue = document.getElementById('transport-issue');
+      const sendOtpBtn = document.getElementById('send-otp');
+      const otpInfo = document.getElementById('otp-info');
+      
+      let generatedOtp = null;
+
+      function hideAllSubRows() {
+        const rows = [
+          classroomIssueRow, classroomNoRow, hostelIssueRow, hostelBuildingRow,
+          wardenNameRow, roomBuildingRow, roomNoRow, foodIssueRow,
+          illegalNoteRow, illegalSubRow, safetyNoteRow, safetyIssueRow,
+          safetySubRow, phoneRow, otpRow, transportIssueRow, driverNameRow, busNoRow
+        ];
+        rows.forEach(r => r.hidden = true);
+        clearDynamicRows();
+      }
+
+      complaintForm.addEventListener('reset', hideAllSubRows);
+
+      categorySelect.addEventListener('change', () => {
+        hideAllSubRows();
+        const val = categorySelect.value;
+        renderDynamic(val);
+        if (val === 'Classroom') {
+          classroomIssueRow.hidden = false;
+          classroomNoRow.hidden = false;
+        } else if (val === 'Hostel') {
+          hostelIssueRow.hidden = false;
+        } else if (val === 'Illegal Activities') {
+          illegalNoteRow.hidden = false;
+          illegalSubRow.hidden = false;
+          phoneRow.hidden = false;
+          otpRow.hidden = false;
+        } else if (val === 'Safety and Security') {
+          safetyNoteRow.hidden = false;
+          safetyIssueRow.hidden = false;
+          safetySubRow.hidden = false;
+          phoneRow.hidden = false;
+          otpRow.hidden = false;
+        } else if (val === 'Transport') {
+          transportIssueRow.hidden = false;
+        }
+      });
+
+      hostelIssue.addEventListener('change', () => {
+        hostelBuildingRow.hidden = true;
+        wardenNameRow.hidden = true;
+        roomBuildingRow.hidden = true;
+        roomNoRow.hidden = true;
+        foodIssueRow.hidden = true;
+
+        const val = hostelIssue.value;
+        if (val === 'Warden') {
+          hostelBuildingRow.hidden = false;
+          wardenNameRow.hidden = false;
+        } else if (val === 'Room') {
+          roomBuildingRow.hidden = false;
+          roomNoRow.hidden = false;
+        } else if (val === 'Food') {
+          foodIssueRow.hidden = false;
+        }
+      });
+
+      transportIssue.addEventListener('change', () => {
+        driverNameRow.hidden = true;
+        busNoRow.hidden = true;
+
+        const val = transportIssue.value;
+        if (val === 'Driver') {
+          driverNameRow.hidden = false;
+        } else if (val === 'Bus') {
+          busNoRow.hidden = false;
+        }
+      });
+
+      // OTP simulation
+      sendOtpBtn.addEventListener('click', () => {
+        const phoneVal = document.getElementById('phone').value.trim();
+        const errPhone = document.getElementById('err-phone');
+        if (!phoneVal || phoneVal.length < 10) {
+          errPhone.textContent = 'Please enter a valid 10-digit phone number.';
+          errPhone.hidden = false;
+          return;
+        }
+        errPhone.hidden = true;
+        generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+        otpInfo.textContent = `OTP sent successfully! (Mock OTP: ${generatedOtp})`;
+      });
+
+      // Form Submit & Flask API Integration
+      complaintForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formSuccess.hidden = true;
+        supportLink.style.display = 'none';
+
+        // Clear errors
+        document.querySelectorAll('.error').forEach(el => {
+          el.textContent = '';
+          el.hidden = true;
+        });
+
+        const category = categorySelect.value;
+        const comment = document.getElementById('comment').value.trim();
+
+        if (!category) {
+          showError('category', 'Please select a category.');
+          return;
+        }
+
+        if (category === 'Classroom') {
+          if (!document.getElementById('classroom-issue').value) {
+            showError('classroom-issue', 'Please select an issue.');
+            return;
+          }
+          if (!document.getElementById('classroom-no').value.trim()) {
+            showError('classroom-no', 'Please enter classroom number.');
+            return;
+          }
+        } else if (category === 'Hostel') {
+          if (!hostelIssue.value) {
+            showError('hostel-issue', 'Please select an issue.');
+            return;
+          }
+          if (hostelIssue.value === 'Warden') {
+            if (!document.getElementById('hostel-building').value) {
+              showError('hostel-building', 'Please select a building.');
+              return;
+            }
+            if (!document.getElementById('warden-name').value) {
+              showError('warden-name', 'Please select a warden.');
+              return;
+            }
+          } else if (hostelIssue.value === 'Room') {
+            if (!document.getElementById('room-building').value) {
+              showError('room-building', 'Please select a building.');
+              return;
+            }
+            if (!document.getElementById('room-no').value.trim()) {
+              showError('room-no', 'Please enter room number.');
+              return;
+            }
+          } else if (hostelIssue.value === 'Food') {
+            if (!document.getElementById('food-issue').value) {
+              showError('food-issue', 'Please select a food issue type.');
+              return;
+            }
+          }
+        } else if (category === 'Illegal Activities') {
+          if (!document.getElementById('illegal-sub').value.trim()) {
+            showError('illegal-sub', 'Please describe the sub-category.');
+            return;
+          }
+          if (!document.getElementById('phone').value.trim()) {
+            showError('phone', 'Please enter a phone number.');
+            return;
+          }
+          const enteredOtp = document.getElementById('otp').value.trim();
+          if (!enteredOtp || enteredOtp !== generatedOtp) {
+            showError('otp', 'Please enter a valid OTP.');
+            return;
+          }
+        } else if (category === 'Safety and Security') {
+          if (!document.getElementById('safety-issue').value) {
+            showError('safety-issue', 'Please select an issue.');
+            return;
+          }
+          if (!document.getElementById('safety-sub').value.trim()) {
+            showError('safety-sub', 'Please describe the sub-category.');
+            return;
+          }
+          if (!document.getElementById('phone').value.trim()) {
+            showError('phone', 'Please enter a phone number.');
+            return;
+          }
+          const enteredOtp = document.getElementById('otp').value.trim();
+          if (!enteredOtp || enteredOtp !== generatedOtp) {
+            showError('otp', 'Please enter a valid OTP.');
+            return;
+          }
+        } else if (category === 'Transport') {
+          if (!transportIssue.value) {
+            showError('transport-issue', 'Please select an issue.');
+            return;
+          }
+          if (transportIssue.value === 'Driver') {
+            if (!document.getElementById('driver-name').value) {
+              showError('driver-name', 'Please select a driver.');
+              return;
+            }
+          } else if (transportIssue.value === 'Bus') {
+            if (!document.getElementById('bus-no').value) {
+              showError('bus-no', 'Please select a bus number.');
+              return;
+            }
+          }
+        }
+
+        const studentEmail = localStorage.getItem('loggedInStudentEmail') || '';
+        const studentToken = sessionStorage.getItem('campuscareStudentToken');
+        if (!studentEmail || !studentToken) {
+          formSuccess.style.color = 'var(--danger-color)';
+          formSuccess.style.backgroundColor = 'var(--danger-light)';
+          formSuccess.style.borderColor = '#fecaca';
+          formSuccess.textContent = 'Session not found. Please sign in again as a student.';
+          formSuccess.hidden = false;
+          return;
+        }
+
+        // Build payload matching backend expectation
+        const payload = {
+          email: studentEmail,
+          category,
+          comment
+        };
+        if(categoryDefinitions.get(category)&&!categoryDefinitions.get(category).builtin){
+          const inputs=Array.from(complaintForm.querySelectorAll('[data-custom-label]'));
+          if(inputs.some(input=>!input.checkValidity())){inputs.find(input=>!input.checkValidity()).reportValidity();return;}
+          payload.customDetails=Object.assign(Object.create(null),Object.fromEntries(inputs.map(input=>[input.dataset.customLabel,input.value.trim()])));
+          for(const group of complaintForm.querySelectorAll('[data-checkbox-label]')){
+            const field=categoryDefinitions.get(category).fields.find(f=>f.label===group.dataset.checkboxLabel);
+            const selected=Array.from(group.querySelectorAll('input:checked')).map(cb=>cb.value);
+            if(field.required&&!selected.length){alert('Select at least one option for '+field.label+'.');group.querySelector('input')?.focus();return;}
+            payload.customDetails[field.label]=selected;
+          }
+        }
+
+        if (category === 'Classroom') {
+          payload.issue = document.getElementById('classroom-issue').value;
+          payload.location = document.getElementById('classroom-no').value;
+        } else if (category === 'Hostel') {
+          payload.issue = hostelIssue.value;
+          if (hostelIssue.value === 'Warden') {
+            payload.building = document.getElementById('hostel-building').value;
+            payload.wardenName = document.getElementById('warden-name').value;
+          } else if (hostelIssue.value === 'Room') {
+            payload.building = document.getElementById('room-building').value;
+            payload.roomNo = document.getElementById('room-no').value;
+          } else if (hostelIssue.value === 'Food') {
+            payload.foodIssue = document.getElementById('food-issue').value;
+          }
+        } else if (category === 'Illegal Activities' || category === 'Safety and Security') {
+          payload.subCategory = document.getElementById(category === 'Illegal Activities' ? 'illegal-sub' : 'safety-sub').value;
+          payload.phone = document.getElementById('phone').value;
+        } else if (category === 'Transport') {
+          payload.issue = transportIssue.value;
+          if (transportIssue.value === 'Driver') {
+            payload.driverName = document.getElementById('driver-name').value;
+          } else if (transportIssue.value === 'Bus') {
+            payload.busNo = document.getElementById('bus-no').value;
+          }
+        }
+
+        try {
+          const response = await fetch('http://localhost:5000/api/complaints', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + studentToken },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+
+          if (result.success) {
+            formSuccess.style.color = 'var(--success-color)';
+            formSuccess.style.backgroundColor = 'var(--success-light)';
+            formSuccess.style.borderColor = '#bbf7d0';
+            formSuccess.textContent = result.message || 'Complaint successfully submitted and stored in the database!';
+            formSuccess.hidden = false;
+            complaintForm.reset();
+            hideAllSubRows();
+          } else {
+            formSuccess.style.color = 'var(--danger-color)';
+            formSuccess.style.backgroundColor = 'var(--danger-light)';
+            formSuccess.style.borderColor = '#fecaca';
+            formSuccess.textContent = result.message || 'Failed to submit complaint.';
+            formSuccess.hidden = false;
+            if (result.isDuplicate && result.supportOption && result.linkedComplaintId) {
+              supportLink.style.display = 'inline-flex';
+              supportLink.href = `support-complaint.html?duplicate=true&id=${encodeURIComponent(result.linkedComplaintId)}&category=${encodeURIComponent(category)}`;
+            }
+          }
+        } catch (err) {
+          console.error('Network error:', err);
+          formSuccess.style.color = 'var(--danger-color)';
+          formSuccess.style.backgroundColor = 'var(--danger-light)';
+          formSuccess.style.borderColor = '#fecaca';
+          formSuccess.textContent = 'Network error: Could not connect to backend server.';
+          formSuccess.hidden = false;
+        }
+      });
+
+      function showError(fieldId, message) {
+        const errEl = document.getElementById(`err-${fieldId}`);
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.hidden = false;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
